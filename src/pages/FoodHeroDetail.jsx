@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom';
+import { assetUrl } from '../utils/assetUrl';
 
 const FoodHeroDetail = () => {
   const { id } = useParams();
@@ -8,7 +9,7 @@ const FoodHeroDetail = () => {
     '1': {
       name: 'Vegetable Pulao',
       foodHero: 'The Green Plate',
-      image: '/assets/images/vegetable-pulao.jpg',
+      image: assetUrl('assets/images/vegetable-pulao.jpg'),
       quantity: '25 meals',
       bestBefore: 'Today, 8 PM',
       location: 'Koramangala, Bengaluru',
@@ -18,7 +19,7 @@ const FoodHeroDetail = () => {
     '2': {
       name: 'Chapati',
       foodHero: 'Sri Sai Mess',
-      image: '/assets/images/chapati-sabzi.jpg',
+      image: assetUrl('assets/images/chapati-sabzi.jpg'),
       quantity: '15 pieces',
       bestBefore: 'Today, 6 PM',
       location: 'Indiranagar, Bengaluru',
@@ -28,7 +29,7 @@ const FoodHeroDetail = () => {
     '3': {
       name: 'Dal Rice',
       foodHero: 'Annapurna Kitchen',
-      image: '/assets/images/dal-rice.jpg',
+      image: assetUrl('assets/images/dal-rice.jpg'),
       quantity: '20 meals',
       bestBefore: 'Today, 9 PM',
       location: 'BTM Layout, Bengaluru',

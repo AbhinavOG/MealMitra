@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
+import { assetUrl } from '../utils/assetUrl';
 
 const FoodHeroDirectory = () => (
   <main className="flex-1 mm-page-enter">
     {/* Page Header */}
     <div className="relative overflow-hidden rounded-xl border border-light-outline-variant mb-8 px-4 sm:px-6 lg:px-8 py-8">
       <img
-        src="/assets/images/the-green-plate-hero.jpg"
+        src={assetUrl('assets/images/the-green-plate-hero.jpg')}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover blur-[2px] scale-105"
@@ -128,7 +129,7 @@ const FoodHeroDirectory = () => (
         >
           <div>
             <img
-              src="/assets/images/vegetable-pulao.jpg"
+              src={assetUrl('assets/images/vegetable-pulao.jpg')}
               alt="Fresh Vegetable Pulao"
               className="w-full aspect-[4/3] object-cover"
             />
@@ -234,7 +235,7 @@ const FoodHeroDirectory = () => (
         >
           <div>
             <img
-              src="/assets/images/chapati-sabzi.jpg"
+              src={assetUrl('assets/images/chapati-sabzi.jpg')}
               alt="Freshly made whole-wheat chapatis stacked neatly"
               className="w-full aspect-[4/3] object-cover"
             />
@@ -340,7 +341,7 @@ const FoodHeroDirectory = () => (
         >
           <div>
             <img
-              src="/assets/images/dal-rice.jpg"
+              src={assetUrl('assets/images/dal-rice.jpg')}
               alt="Warm Dal Rice packed in clean meal containers"
               className="w-full aspect-[4/3] object-cover"
             />

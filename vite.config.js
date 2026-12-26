@@ -2,9 +2,10 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react(), tailwindcss()],
-  base: '/',
+  // Local dev serves at '/', production build is hosted at /MealMitra/ on GitHub Pages
+  base: command === 'serve' ? '/' : '/MealMitra/',
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
@@ -25,4 +26,4 @@ export default defineConfig({
       '@': '/src'
     }
   }
-})
+}))

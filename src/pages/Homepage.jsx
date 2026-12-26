@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
+import { assetUrl } from '../utils/assetUrl';
 
 const Homepage = () => (
   <main className="flex-1 mm-page-enter">
     {/* Section 2: Hero Section */}
     <section className="relative overflow-hidden">
       <img
-        src="/assets/images/hero-food-sharing.jpg"
+        src={assetUrl('assets/images/hero-food-sharing.jpg')}
         alt=""
         className="absolute inset-0 w-full h-full object-cover blur-[2px] scale-105"
         aria-hidden="true"
@@ -232,7 +233,7 @@ const Homepage = () => (
         >
           <div>
             <img
-              src="/assets/images/vegetable-pulao.jpg"
+              src={assetUrl('assets/images/vegetable-pulao.jpg')}
               alt="Fresh Vegetable Pulao in a stainless steel tray"
               className="w-full aspect-[4/3] object-cover"
             />
@@ -334,7 +335,7 @@ const Homepage = () => (
         >
           <div>
             <img
-              src="/assets/images/chapati-sabzi.jpg"
+              src={assetUrl('assets/images/chapati-sabzi.jpg')}
               alt="Freshly made whole-wheat chapatis stacked neatly"
               className="w-full aspect-[4/3] object-cover"
             />
@@ -436,7 +437,7 @@ const Homepage = () => (
         >
           <div>
             <img
-              src="/assets/images/dal-rice.jpg"
+              src={assetUrl('assets/images/dal-rice.jpg')}
               alt="Warm Dal Rice packed in clean meal containers"
               className="w-full aspect-[4/3] object-cover"
             />
@@ -658,7 +659,7 @@ const Homepage = () => (
         className="relative overflow-hidden bg-light-surface-container border border-light-outline-variant rounded-xl p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
       >
         <img
-          src="/assets/images/hero-ghibli-sharing.jpg"
+          src={assetUrl('assets/images/hero-ghibli-sharing.jpg')}
           alt=""
           aria-hidden="true"
           loading="lazy"

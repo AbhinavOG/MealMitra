@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { assetUrl } from '../utils/assetUrl';
 
 const Join = () => (
   <main className="flex-1 mm-page-enter">
@@ -119,7 +120,7 @@ const Join = () => (
     {/* Community Food Banner */}
     <section className="relative overflow-hidden rounded-xl border border-light-outline-variant mb-12 px-6 sm:px-10 py-10">
       <img
-        src="/assets/images/idli-sambar.jpg"
+        src={assetUrl('assets/images/idli-sambar.jpg')}
         alt=""
         aria-hidden="true"
         loading="lazy"
