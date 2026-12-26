@@ -121,7 +121,7 @@ const AddSurplusFood = () => {
               >
                 Food Type
               </label>
-              <div className="space-2">
+              <div className="space-y-2">
                 <label
                   className="flex items-center gap-2 rounded-md bg-light-surface border border-light-outline px-4 py-2"
                 >

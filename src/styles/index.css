@@ -1,13 +1,143 @@
-/* MealMitra V1 - Warm Minimal Design System Tokens */
-/* Tailwind CSS v4 configuration with design system tokens */
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* Custom properties for the design system */
-:root {
+/* MealMitra V1 - Warm Minimal Design System Tokens (Tailwind CSS v4) */
+@theme {
   /* Colors - Warm Minimal Palette */
+  --color-cream-white: #FFFBF3;
+  --color-soft-beige: #F5EBDD;
+  --color-dusty-pink: #E9B8BC;
+  --color-dark-dusty-pink: #A9545E;
+  --color-sage-green: #A9C1A4;
+  --color-dark-sage: #4F7554;
+  --color-powder-blue: #CFE3EE;
+  --color-butter-yellow: #F8E8A6;
+  --color-muted-lilac: #D6CBE6;
+  --color-latte-brown: #8B6B5A;
+  --color-deep-brown: #4A372E;
+  --color-soft-brown: #6B5547;
+
+  /* Light semantic tokens */
+  --color-light-background: #FFFBF3;
+  --color-light-on-background: #4A372E;
+  --color-light-surface: #FFFBF3;
+  --color-light-on-surface: #4A372E;
+  --color-light-surface-variant: #F5EBDD;
+  --color-light-on-surface-variant: #6B5547;
+  --color-light-surface-container: #F5EBDD;
+  --color-light-on-surface-container: #4A372E;
+  --color-light-surface-container-high: #EDE0CE;
+  --color-light-on-surface-container-high: #4A372E;
+  --color-light-primary: #4F7554;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #A9C1A4;
+  --color-light-on-primary-container: #12371C;
+  --color-light-secondary: #E9B8BC;
+  --color-light-on-secondary: #4A372E;
+  --color-light-secondary-strong: #A9545E;
+  --color-light-on-secondary-strong: #FFFFFF;
+  --color-light-info: #CFE3EE;
+  --color-light-on-info: #2C3E4A;
+  --color-light-warning: #F8E8A6;
+  --color-light-on-warning: #4A372E;
+  --color-light-accent-lilac: #D6CBE6;
+  --color-light-on-accent-lilac: #3A304A;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #410002;
+  --color-light-outline: #8B6B5A;
+  --color-light-outline-variant: #DDD0BE;
+
+  /* Aliases used by Button hover variants and shared controls */
+  --color-primary: #4F7554;
+  --color-primary-container: #A9C1A4;
+  --color-secondary: #E9B8BC;
+  --color-secondary-strong: #A9545E;
+  --color-info: #CFE3EE;
+  --color-warning: #F8E8A6;
+  --color-error: #BA1A1A;
+
+  /* Typography - Nunito */
+  --font-sans: "Nunito", sans-serif;
+  --font-display: "Nunito", sans-serif;
+  --font-headline: "Nunito", sans-serif;
+  --font-title: "Nunito", sans-serif;
+  --font-body: "Nunito", sans-serif;
+  --font-label: "Nunito", sans-serif;
+
+  /* Font sizes + line heights + weights */
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 52px;
+  --text-display-lg--font-weight: 800;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 40px;
+  --text-display-lg-mobile--font-weight: 800;
+  --text-display-md: 36px;
+  --text-display-md--line-height: 44px;
+  --text-display-md--font-weight: 800;
+  --text-display-md-mobile: 28px;
+  --text-display-md-mobile--line-height: 36px;
+  --text-display-md-mobile--font-weight: 800;
+  --text-display-sm-mobile: 24px;
+  --text-display-sm-mobile--line-height: 32px;
+  --text-display-sm-mobile--font-weight: 800;
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--font-weight: 800;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 36px;
+  --text-headline-lg-mobile--font-weight: 800;
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--font-weight: 800;
+  --text-title-lg: 22px;
+  --text-title-lg--line-height: 30px;
+  --text-title-lg--font-weight: 700;
+  --text-title-md: 20px;
+  --text-title-md--line-height: 28px;
+  --text-title-md--font-weight: 700;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 22px;
+  --text-body-sm--font-weight: 400;
+  --text-label-lg: 18px;
+  --text-label-lg--line-height: 24px;
+  --text-label-lg--font-weight: 700;
+  --text-label-md: 16px;
+  --text-label-md--line-height: 22px;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 14px;
+  --text-label-sm--line-height: 20px;
+  --text-label-sm--font-weight: 600;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Transitions */
+  --transition-duration-state-change: 150ms;
+  --transition-duration-card-hover: 200ms;
+  --transition-duration-surface-enter: 220ms;
+  --transition-duration-surface-exit: 150ms;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+}
+
+/* Custom properties for direct CSS consumers */
+:root {
   --cream-white: #FFFBF3;
   --soft-beige: #F5EBDD;
   --dusty-pink: #E9B8BC;
@@ -21,7 +151,6 @@
   --deep-brown: #4A372E;
   --soft-brown: #6B5547;
 
-  /* Light semantic tokens */
   --light-background: #FFFBF3;
   --light-on-background: #4A372E;
   --light-surface: #FFFBF3;
@@ -53,75 +182,29 @@
   --light-outline: #8B6B5A;
   --light-outline-variant: #DDD0BE;
 
-  /* Typography - Nunito */
   --font-family-nunito: "Nunito", sans-serif;
-
-  /* Font sizes */
-  --font-size-display-lg: 44px;
-  --font-size-display-lg-mobile: 32px;
-  --font-size-headline-lg: 36px;
-  --font-size-headline-lg-mobile: 28px;
-  --font-size-headline-md: 28px;
-  --font-size-title-lg: 22px;
-  --font-size-title-md: 20px;
-  --font-size-body-lg: 18px;
-  --font-size-body-md: 16px;
-  --font-size-label-lg: 18px;
-  --font-size-label-md: 16px;
-  --font-size-label-sm: 14px;
-
-  /* Line heights */
-  --line-height-display-lg: 52px;
-  --line-height-display-lg-mobile: 40px;
-  --line-headline-lg: 44px;
-  --line-headline-lg-mobile: 36px;
-  --line-headline-md: 36px;
-  --line-title-lg: 30px;
-  --line-title-md: 28px;
-  --line-body-lg: 28px;
-  --line-body-md: 24px;
-  --line-label-lg: 24px;
-  --line-label-md: 22px;
-  --line-label-sm: 20px;
-
-  /* Font weights */
-  --font-weight-display: 800;
-  --font-weight-headline: 800;
-  --font-weight-title: 700;
-  --font-weight-body: 400;
-  --font-weight-label-lg: 700;
-  --font-weight-label-md: 600;
-  --font-weight-label-sm: 600;
-
-  /* Radius */
-  --radius-sm: 8px;
-  --radius-default: 12px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-full: 9999px;
-
-  /* Transitions */
   --transition-state-change: 150ms ease-out;
   --transition-card-hover: 200ms cubic-bezier(0.2, 0, 0, 1);
   --transition-surface-enter: 220ms cubic-bezier(0.2, 0, 0, 1);
   --transition-surface-exit: 150ms cubic-bezier(0.3, 0, 1, 1);
-
-  /* Spacing */
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-  --spacing-2xl: 48px;
-  --spacing-3xl: 64px;
 }
 
 /* Base styles */
-body {
-  font-family: var(--font-family-nunito);
-  background-color: var(--light-background);
-  color: var(--light-on-background);
-  min-height: 1024px;
+@layer base {
+  html {
+    font-family: var(--font-family-nunito);
+    background-color: var(--light-background);
+    color: var(--light-on-background);
+  }
+
+  body {
+    font-family: var(--font-family-nunito);
+    background-color: var(--light-background);
+    color: var(--light-on-background);
+    min-height: 100vh;
+    font-size: 18px;
+    line-height: 1.6;
+  }
 }
 
 /* Custom transitions */
@@ -139,6 +222,38 @@ body {
 
 .transition-surface-exit {
   transition: 150ms cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* Page entrance and dropdown surface motion */
+.mm-page-enter {
+  animation: mm-page-enter 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.mm-dropdown-panel {
+  box-shadow: 0 12px 32px rgba(74, 55, 46, 0.12);
+  animation: mm-dropdown-enter 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes mm-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mm-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Reduced motion */
