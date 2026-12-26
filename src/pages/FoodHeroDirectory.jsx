@@ -3,19 +3,28 @@ import { Link } from 'react-router-dom';
 const FoodHeroDirectory = () => (
   <main class="flex-1 mm-page-enter">
     {/* Page Header */}
-    <div class="mb-8">
-      <h1
-        data-design-text-token="display-lg"
-        class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface"
-      >
-        Food Heroes Near You
-      </h1>
-      <p
-        data-design-text-token="body-lg"
-        class="font-body text-body-lg text-light-on-surface-variant mt-2 max-w-prose"
-      >
-        Connect with organisations working to bring food to people in need.
-      </p>
+    <div class="relative overflow-hidden rounded-xl border border-light-outline-variant mb-8 px-4 sm:px-6 lg:px-8 py-8">
+      <img
+        src="/assets/images/the-green-plate-hero.jpg"
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover blur-[2px] scale-105"
+      />
+      <div aria-hidden="true" class="absolute inset-0 bg-light-background/80"></div>
+      <div class="relative z-10">
+        <h1
+          data-design-text-token="display-lg"
+          class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface"
+        >
+          Food Heroes Near You
+        </h1>
+        <p
+          data-design-text-token="body-lg"
+          class="font-body text-body-lg text-light-on-surface-variant mt-2 max-w-prose"
+        >
+          Connect with organisations working to bring food to people in need.
+        </p>
+      </div>
     </div>
 
     {/* Search & Filters */}
@@ -119,7 +128,7 @@ const FoodHeroDirectory = () => (
         >
           <div>
             <img
-              src="/assets/images/food_hero1.png"
+              src="/assets/images/vegetable-pulao.jpg"
               alt="Fresh Vegetable Pulao"
               class="w-full aspect-[4/3] object-cover"
             />
@@ -225,7 +234,7 @@ const FoodHeroDirectory = () => (
         >
           <div>
             <img
-              src="/assets/images/food_hero2.png"
+              src="/assets/images/chapati-sabzi.jpg"
               alt="Freshly made whole-wheat chapatis stacked neatly"
               class="w-full aspect-[4/3] object-cover"
             />
@@ -331,7 +340,7 @@ const FoodHeroDirectory = () => (
         >
           <div>
             <img
-              src="/assets/images/food_hero3.png"
+              src="/assets/images/dal-rice.jpg"
               alt="Warm Dal Rice packed in clean meal containers"
               class="w-full aspect-[4/3] object-cover"
             />

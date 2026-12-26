@@ -5,7 +5,7 @@ const Homepage = () => (
     {/* Section 2: Hero Section */}
     <section class="relative overflow-hidden">
       <img
-        src="/assets/images/image_1.png"
+        src="/assets/images/hero-food-sharing.jpg"
         alt=""
         class="absolute inset-0 w-full h-full object-cover blur-[2px] scale-105"
         aria-hidden="true"
@@ -232,7 +232,7 @@ const Homepage = () => (
         >
           <div>
             <img
-              src="/assets/images/image_2.png"
+              src="/assets/images/vegetable-pulao.jpg"
               alt="Fresh Vegetable Pulao in a stainless steel tray"
               class="w-full aspect-[4/3] object-cover"
             />
@@ -334,7 +334,7 @@ const Homepage = () => (
         >
           <div>
             <img
-              src="/assets/images/image_3.png"
+              src="/assets/images/chapati-sabzi.jpg"
               alt="Freshly made whole-wheat chapatis stacked neatly"
               class="w-full aspect-[4/3] object-cover"
             />
@@ -436,7 +436,7 @@ const Homepage = () => (
         >
           <div>
             <img
-              src="/assets/images/image_4.png"
+              src="/assets/images/dal-rice.jpg"
               alt="Warm Dal Rice packed in clean meal containers"
               class="w-full aspect-[4/3] object-cover"
             />
@@ -655,9 +655,17 @@ const Homepage = () => (
       class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14"
     >
       <div
-        class="bg-light-surface-container border border-light-outline-variant rounded-xl p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
+        class="relative overflow-hidden bg-light-surface-container border border-light-outline-variant rounded-xl p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
       >
-        <div class="max-w-2xl">
+        <img
+          src="/assets/images/hero-ghibli-sharing.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          class="absolute inset-0 w-full h-full object-cover blur-[2px] scale-105"
+        />
+        <div aria-hidden="true" class="absolute inset-0 bg-light-surface-container/85"></div>
+        <div class="relative z-10 max-w-2xl">
           <h2
             data-design-text-token="headline-lg"
             class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance"
@@ -672,7 +680,7 @@ const Homepage = () => (
           </p>
         </div>
         <div
-          class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full lg:w-auto"
+          class="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full lg:w-auto"
         >
           <Link
             href="/join"

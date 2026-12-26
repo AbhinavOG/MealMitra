@@ -29,7 +29,7 @@ const Join = () => (
             class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-primary-container text-light-on-primary-container text-3xl"
             aria-hidden="true"
           >
-            {/* NGO icon */}
+            <span class="material-symbols-outlined" aria-hidden="true">volunteer_activism</span>
           </span>
           <h2
             data-design-text-token="headline-md"
@@ -60,7 +60,7 @@ const Join = () => (
             class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-warning text-light-on-warning text-3xl"
             aria-hidden="true"
           >
-            {/* Food Hero icon */}
+            <span class="material-symbols-outlined" aria-hidden="true">restaurant</span>
           </span>
           <h2
             data-design-text-token="headline-md"
@@ -91,7 +91,7 @@ const Join = () => (
             class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-info text-light-on-info text-3xl"
             aria-hidden="true"
           >
-            {/* Volunteer icon */}
+            <span class="material-symbols-outlined" aria-hidden="true">hands_help</span>
           </span>
           <h2
             data-design-text-token="headline-md"
@@ -113,6 +113,33 @@ const Join = () => (
             Find NGOs →
           </Link>
         </article>
+      </div>
+    </section>
+
+    {/* Community Food Banner */}
+    <section class="relative overflow-hidden rounded-xl border border-light-outline-variant mb-12 px-6 sm:px-10 py-10">
+      <img
+        src="/assets/images/idli-sambar.jpg"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover blur-[2px] scale-105"
+      />
+      <div aria-hidden="true" class="absolute inset-0 bg-light-surface-container/85"></div>
+      <div class="relative z-10 max-w-2xl">
+        <h2
+          data-design-text-token="headline-md"
+          class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface"
+        >
+          Good meals deserve a second life
+        </h2>
+        <p
+          data-design-text-token="body-lg"
+          class="font-body text-body-lg text-light-on-surface-variant mt-2"
+        >
+          From a tray of idli sambar to a full meal, every shared plate brings a
+          neighbour one step closer to a warm dinner.
+        </p>
       </div>
     </section>
 
