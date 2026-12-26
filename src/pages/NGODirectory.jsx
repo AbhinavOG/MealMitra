@@ -63,11 +63,11 @@ const NGODirectory = () => {
   useEffect(() => {
     // Filter state
     const filterNgos = () => {
-      const searchInput = document.getElementById('ngo-search') as HTMLInputElement | null;
-      const citySelect = document.getElementById('ngo-city') as HTMLSelectElement | null;
-      const areaSelect = document.getElementById('ngo-area') as HTMLSelectElement | null;
-      const cards = document.querySelectorAll('[data-ngo-card]') as NodeListOf<HTMLElement>;
-      const emptyBox = document.getElementById('ngo-empty') as HTMLDivElement | null;
+      const searchInput = document.getElementById('ngo-search');
+      const citySelect = document.getElementById('ngo-city');
+      const areaSelect = document.getElementById('ngo-area');
+      const cards = document.querySelectorAll('[data-ngo-card]');
+      const emptyBox = document.getElementById('ngo-empty');
 
       let q = (searchInput?.value || '').toLowerCase().trim();
       const city = citySelect?.value;

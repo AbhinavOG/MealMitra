@@ -120,9 +120,8 @@ const FoodHeroDirectory = () => (
           <div>
             <img
               src="/assets/images/food_hero1.png"
-              alt="Fresh Vegetable Pulao in a stainless steel tray"
-              class="w-full aspect-[4/3] object-cover"
               alt="Fresh Vegetable Pulao"
+              class="w-full aspect-[4/3] object-cover"
             />
             <div class="p-6 flex flex-col gap-3">
               <header class="flex items-start gap-3">
@@ -229,7 +228,6 @@ const FoodHeroDirectory = () => (
               src="/assets/images/food_hero2.png"
               alt="Freshly made whole-wheat chapatis stacked neatly"
               class="w-full aspect-[4/3] object-cover"
-              alt="Freshly made chapatis"
             />
             <div class="p-6 flex flex-col gap-3">
               <header class="flex items-start justify-between gap-3">
@@ -336,7 +334,6 @@ const FoodHeroDirectory = () => (
               src="/assets/images/food_hero3.png"
               alt="Warm Dal Rice packed in clean meal containers"
               class="w-full aspect-[4/3] object-cover"
-              alt="Dal Rice"
             />
             <div class="p-6 flex flex-col gap-3">
               <header class="flex items-start justify-between gap-3">

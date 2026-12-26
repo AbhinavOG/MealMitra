@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Input from '@/components/common/Input';
 import Button from '@/components/common/Button';
-import { FiMail, FiLock, FiMapPin } from 'react-icons/fi';
 
 const NGOSignUp = () => {
   const [name, setName] = useState('');

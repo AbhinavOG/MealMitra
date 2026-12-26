@@ -77,7 +77,7 @@ function App() {
           <Route path="/food-hero-directory" element={<FoodHeroDirectory />} />
           <Route path="/food-hero-detail/:id" element={<FoodHeroDetail />} />
           <Route path="/sign-up" element={<SignUp />} />
-          <Route path "/ngo-sign-in" element={<NGOSignIn />} />
+          <Route path="/ngo-sign-in" element={<NGOSignIn />} />
           <Route path="/ngo-sign-up" element={<NGOSignUp />} />
           <Route path="/add-surplus-food" element={<AddSurplusFood />} />
           <Route path="/settings" element={<Settings />} />

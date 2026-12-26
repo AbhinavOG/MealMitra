@@ -1,5 +1,4 @@
 import { useParams } from 'react-router-dom';
-import { FiTrendingUp, FiUtensils, FiCalendar, FiClock, FiLocationOn, FiShare } from 'react-icons/fi';
 
 const FoodHeroDetail = () => {
   const { id } = useParams();

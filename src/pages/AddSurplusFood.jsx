@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import Input from '@/components/common/Input';
 import Button from '@/components/common/Button';
 import StatusBadge from '@/components/common/StatusBadge';
-import { FiTrendingUp, FiUtensils, FiCalendar, FiClock, FiLocationOn } from 'react-icons/fi';
 
 const AddSurplusFood = () => {
   const [title, setTitle] = useState('');
