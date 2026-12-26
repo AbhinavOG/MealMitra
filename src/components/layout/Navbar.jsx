@@ -45,14 +45,14 @@ const Navbar = () => {
             <path
               d="M6 20H34"
               stroke="#4A372E"
-              stroke-width="2.2"
-              stroke-linecap="round"
+              strokeWidth="2.2"
+              strokeLinecap="round"
             />
             <path
               d="M29 14C31.5 11.5 34.5 12 35 14.5C32.5 16.5 30 16 29 14Z"
               fill="#A9C1A4"
               stroke="#4F7554"
-              stroke-width="1.4"
+              strokeWidth="1.4"
             />
           </svg>
           <span className="flex flex-col">
@@ -84,9 +84,10 @@ const Navbar = () => {
           <span className="sr-only">Select city</span>
           <select
             aria-label="City location"
+            defaultValue="Bengaluru"
             className="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-light-on-surface focus:ring-0 cursor-pointer"
           >
-            <option selected>Bengaluru</option>
+            <option value="Bengaluru">Bengaluru</option>
             <option>Mumbai</option>
             <option>Hyderabad</option>
             <option>Delhi</option>
