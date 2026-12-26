@@ -2,12 +2,18 @@
 
 A modern React + Vite application connecting Food Heroes with NGOs to share surplus food and feed communities.
 
+## Live Demo
+
+**https://abhinavog.github.io/MealMitra/**
+
+Deployed automatically to GitHub Pages from the `main` branch via `.github/workflows/static.yml` (runs `npm ci`, `npm run build`, then publishes `dist/`).
+
 ## Project Structure
 
 ```
-MealMitra V1/
+MealMitra/
 ├── public/           # Static assets served as-is
-│   ├── images/
+│   ├── assets/images/
 │   ├── icons/
 │   └── favicon.ico
 │
