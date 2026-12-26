@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+yarn.lock
+package-lock-lock.yaml
+
+# Distribution
+/dist/
+/dist/
+
+# Environment
+.env*
+.local.env*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Vite
+/dist
+/.vite
+
+# TypeScript
+*.tsbuildinfo

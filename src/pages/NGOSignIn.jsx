@@ -1,0 +1,104 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import Input from '@/components/common/Input';
+import Button from '@/components/common/Button';
+import { FiMail, FiLock } from 'react-icons/fi';
+
+const NGOSignIn = () => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const navigate = useNavigate();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // TODO: Implement auth sign in
+    setError('');
+    // Simulate successful sign in
+    navigate('/ngo-directory');
+  };
+
+  return (
+    <main class="flex-1 mm-page-enter">
+      {/* Sign In Section */}
+      <section class="min-h-screen flex items-center justify-center bg-light-surface-container">
+        <div class="bg-light-surface border border-light-outline-variant rounded-lg p-8 sm:p-12 max-w-md w-full">
+          <h2
+            data-design-text-token="display-md"
+            class="font-display text-display-md-mobile md:text-display-lg text-light-on-surface text-center mb-8"
+          >
+            Sign In
+          </h2>
+
+          {error && (
+            <p
+              class="bg-light-error-container text-light-on-error-container rounded-md p-3 mb-6 text-center"
+            >
+              {error}
+            </p>
+          )}
+
+          <form
+            onSubmit={handleSubmit}
+            class="space-y-6"
+            aria-label="NGO sign in form"
+          >
+            <div>
+              <label
+                data-design-text-token="label-md"
+                class="block text-label-md text-light-on-surface mb-2"
+              >
+                Email address
+              </label>
+              <Input
+                id="ngo-email"
+                type="email"
+                placeholder="ngo@foundation.example"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                data-design-text-token="label-md"
+                class="block text-label-md text-light-on-surface mb-2"
+              >
+                Password
+              </label>
+              <Input
+                id="ngo-password"
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
+
+            <Button type="submit" class="w-full">
+              Sign In
+            </Button>
+          </form>
+
+          <div class="text-center mt-6">
+            <p
+              class="text-label-sm text-light-on-surface-variant"
+            >
+              Don't have an account?
+            </p>
+            <Link
+              to="/ngo-sign-up"
+              class="font-label text-label-md text-light-primary hover:underline"
+            >
+              Sign Up
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
+
+export default NGOSignIn;
