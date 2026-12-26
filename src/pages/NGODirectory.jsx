@@ -105,18 +105,18 @@ const NGODirectory = () => {
   }, []);
 
   return (
-    <main class="flex-1 mm-page-enter">
+    <main className="flex-1 mm-page-enter">
       {/* Page Header */}
-      <div class="mb-8">
+      <div className="mb-8">
         <h1
           data-design-text-token="display-lg"
-          class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface"
+          className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface"
         >
           Find NGOs Near You
         </h1>
         <p
           data-design-text-token="body-lg"
-          class="font-body text-body-lg text-light-on-surface-variant mt-2 max-w-prose"
+          className="font-body text-body-lg text-light-on-surface-variant mt-2 max-w-prose"
         >
           Connect with organisations working to bring food to people in need.
         </p>
@@ -125,25 +125,25 @@ const NGODirectory = () => {
       {/* Search & Filters */}
       <section
         aria-label="Filter NGOs"
-        class="bg-light-surface-container border border-light-outline-variant rounded-lg p-6 mb-10"
+        className="bg-light-surface-container border border-light-outline-variant rounded-lg p-6 mb-10"
       >
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-          <div class="md:col-span-6">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <div className="md:col-span-6">
             <label
               data-component-id="input-field-icon"
               data-component-type="input-field"
               data-component-variant="with-icon"
-              class="flex flex-col gap-2"
+              className="flex flex-col gap-2"
             >
               <span
                 data-design-text-token="label-md"
-                class="font-label text-label-md text-light-on-surface"
+                className="font-label text-label-md text-light-on-surface"
               >
                 Search NGOs
               </span>
-              <div class="relative flex items-center">
+              <div className="relative flex items-center">
                 <span
-                  class="material-symbols-outlined absolute left-4 text-light-on-surface-variant pointer-events-none"
+                  className="material-symbols-outlined absolute left-4 text-light-on-surface-variant pointer-events-none"
                   aria-hidden="true"
                 >
                   search
@@ -152,23 +152,23 @@ const NGODirectory = () => {
                   id="ngo-search"
                   type="search"
                   placeholder="Search by NGO name or neighbourhood..."
-                  class="w-full min-h-[52px] pl-12 pr-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface placeholder-light-on-surface-variant font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
+                  className="w-full min-h-[52px] pl-12 pr-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface placeholder-light-on-surface-variant font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
                 />
               </div>
             </label>
           </div>
 
-          <div class="md:col-span-3">
-            <label class="flex flex-col gap-2">
+          <div className="md:col-span-3">
+            <label className="flex flex-col gap-2">
               <span
                 data-design-text-token="label-md"
-                class="font-label text-label-md text-light-on-surface"
+                className="font-label text-label-md text-light-on-surface"
               >
                 City
               </span>
               <select
                 id="ngo-city"
-                class="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
+                className="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
               >
                 <option value="all">All Cities</option>
                 <option value="Bengaluru">Bengaluru</option>
@@ -179,17 +179,17 @@ const NGODirectory = () => {
             </label>
           </div>
 
-          <div class="md:col-span-3">
-            <label class="flex flex-col gap-2">
+          <div className="md:col-span-3">
+            <label className="flex flex-col gap-2">
               <span
                 data-design-text-token="label-md"
-                class="font-label text-label-md text-light-on-surface"
+                className="font-label text-label-md text-light-on-surface"
               >
                 Area / Locality
               </span>
               <select
                 id="ngo-area"
-                class="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
+                className="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
               >
                 <option value="all">All Areas</option>
                 <option value="Koramangala">Koramangala</option>
@@ -209,7 +209,7 @@ const NGODirectory = () => {
       >
         <div
           id="ngo-grid"
-          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
         >
           {ngos.map((ngo) => (
             <article
@@ -221,12 +221,12 @@ const NGODirectory = () => {
               data-component-id="card-action"
               data-component-type="card"
               data-component-variant="action"
-              class="bg-light-surface-container border border-light-outline-variant rounded-lg p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-[transform,box-shadow] duration-card-hover flex flex-col justify-between gap-5 h-full"
+              className="bg-light-surface-container border border-light-outline-variant rounded-lg p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-[transform,box-shadow] duration-card-hover flex flex-col justify-between gap-5 h-full"
             >
-              <div class="flex flex-col gap-4">
-                <header class="flex items-start gap-4">
+              <div className="flex flex-col gap-4">
+                <header className="flex items-start gap-4">
                   <div
-                    class="w-14 h-14 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0 font-headline text-title-lg"
+                    className="w-14 h-14 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0 font-headline text-title-lg"
                     aria-hidden="true"
                   >
                     {ngo.name.substring(0, 2)}
@@ -234,13 +234,13 @@ const NGODirectory = () => {
                   <div>
                     <h2
                       data-design-text-token="title-lg"
-                      class="font-title text-title-lg text-light-on-surface"
+                      className="font-title text-title-lg text-light-on-surface"
                     >
                       {ngo.name}
                     </h2>
                     <p
                       data-design-text-token="label-md"
-                      class="font-label text-label-md text-light-on-primary-container"
+                      className="font-label text-label-md text-light-on-primary-container"
                     >
                       {ngo.area}, {ngo.city}
                     </p>
@@ -248,18 +248,18 @@ const NGODirectory = () => {
                 </header>
                 <p
                   data-design-text-token="body-md"
-                  class="font-body text-body-md text-light-on-surface-variant"
+                  className="font-body text-body-md text-light-on-surface-variant"
                 >
                   {ngo.description}
                 </p>
                 <div
-                  class="flex flex-col gap-2 text-light-on-surface-variant border-t border-light-outline-variant pt-3"
+                  className="flex flex-col gap-2 text-light-on-surface-variant border-t border-light-outline-variant pt-3"
                 >
                   <p
-                    class="flex items-start gap-2 font-body text-body-md"
+                    className="flex items-start gap-2 font-body text-body-md"
                   >
                     <span
-                      class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5"
+                      className="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5"
                       aria-hidden="true"
                     >
                       home
@@ -269,10 +269,10 @@ const NGODirectory = () => {
                     </span>
                   </p>
                   <p
-                    class="flex items-center gap-2 font-body text-body-md tabular-nums"
+                    className="flex items-center gap-2 font-body text-body-md tabular-nums"
                   >
                     <span
-                      class="material-symbols-outlined text-title-md text-light-primary shrink-0"
+                      className="material-symbols-outlined text-title-md text-light-primary shrink-0"
                       aria-hidden="true"
                     >
                       call
@@ -284,17 +284,17 @@ const NGODirectory = () => {
                 </div>
               </div>
               <footer
-                class="grid grid-cols-2 gap-3 pt-2"
+                className="grid grid-cols-2 gap-3 pt-2"
               >
                 <button
                   type="button"
-                  class="min-h-[48px] px-4 py-2 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  className="min-h-[48px] px-4 py-2 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                 >
                   <span data-design-text-token="label-md">View Details</span>
                 </button>
                 <button
                   type="button"
-                  class="min-h-[48px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  className="min-h-[48px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                 >
                   <span data-design-text-token="label-md">Connect</span>
                 </button>
@@ -307,13 +307,13 @@ const NGODirectory = () => {
         <div
           id="ngo-empty"
           hidden
-          class="bg-light-surface-container border border-light-outline-variant rounded-xl p-12 text-center max-w-xl mx-auto my-8 flex flex-col items-center gap-4"
+          className="bg-light-surface-container border border-light-outline-variant rounded-xl p-12 text-center max-w-xl mx-auto my-8 flex flex-col items-center gap-4"
         >
           <span
-            class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-surface text-light-primary border border-light-outline-variant"
+            className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-surface text-light-primary border border-light-outline-variant"
           >
             <span
-              class="material-symbols-outlined text-headline-md"
+              className="material-symbols-outlined text-headline-md"
               aria-hidden="true"
             >
               search_off
@@ -321,20 +321,20 @@ const NGODirectory = () => {
           </span>
           <h2
             data-design-text-token="title-lg"
-            class="font-title text-title-lg text-light-on-surface"
+            className="font-title text-title-lg text-light-on-surface"
           >
             No NGOs found matching your search.
           </h2>
           <p
             data-design-text-token="body-lg"
-            class="font-body text-body-lg text-light-on-surface-variant"
+            className="font-body text-body-lg text-light-on-surface-variant"
           >
             Try selecting another city or clearing your search filters.
           </p>
           <button
             id="ngo-reset"
             type="button"
-            class="min-h-[52px] px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            className="min-h-[52px] px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
           >
             <span data-design-text-token="label-lg">Reset Filters</span>
           </button>

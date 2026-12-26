@@ -1,26 +1,26 @@
 import { Link } from 'react-router-dom';
 
 const FoodHeroDirectory = () => (
-  <main class="flex-1 mm-page-enter">
+  <main className="flex-1 mm-page-enter">
     {/* Page Header */}
-    <div class="relative overflow-hidden rounded-xl border border-light-outline-variant mb-8 px-4 sm:px-6 lg:px-8 py-8">
+    <div className="relative overflow-hidden rounded-xl border border-light-outline-variant mb-8 px-4 sm:px-6 lg:px-8 py-8">
       <img
         src="/assets/images/the-green-plate-hero.jpg"
         alt=""
         aria-hidden="true"
-        class="absolute inset-0 w-full h-full object-cover blur-[2px] scale-105"
+        className="absolute inset-0 w-full h-full object-cover blur-[2px] scale-105"
       />
-      <div aria-hidden="true" class="absolute inset-0 bg-light-background/80"></div>
-      <div class="relative z-10">
+      <div aria-hidden="true" className="absolute inset-0 bg-light-background/80"></div>
+      <div className="relative z-10">
         <h1
           data-design-text-token="display-lg"
-          class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface"
+          className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface"
         >
           Food Heroes Near You
         </h1>
         <p
           data-design-text-token="body-lg"
-          class="font-body text-body-lg text-light-on-surface-variant mt-2 max-w-prose"
+          className="font-body text-body-lg text-light-on-surface-variant mt-2 max-w-prose"
         >
           Connect with organisations working to bring food to people in need.
         </p>
@@ -30,25 +30,25 @@ const FoodHeroDirectory = () => (
     {/* Search & Filters */}
     <section
       aria-label="Filter Food Heroes"
-      class="bg-light-surface-container border border-light-outline-variant rounded-lg p-6 mb-10"
+      className="bg-light-surface-container border border-light-outline-variant rounded-lg p-6 mb-10"
     >
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-        <div class="md:col-span-6">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <div className="md:col-span-6">
           <label
             data-component-id="input-field-icon"
             data-component-type="input-field"
             data-component-variant="with-icon"
-            class="flex flex-col gap-2"
+            className="flex flex-col gap-2"
           >
             <span
               data-design-text-token="label-md"
-              class="font-label text-label-md text-light-on-surface"
+              className="font-label text-label-md text-light-on-surface"
             >
               Search Food Heroes
             </span>
-            <div class="relative flex items-center">
+            <div className="relative flex items-center">
               <span
-                class="material-symbols-outlined absolute left-4 text-light-on-surface-variant pointer-events-none"
+                className="material-symbols-outlined absolute left-4 text-light-on-surface-variant pointer-events-none"
                 aria-hidden="true"
               >
                 search
@@ -56,23 +56,23 @@ const FoodHeroDirectory = () => (
               <input
                 type="search"
                 placeholder="Search by Food Hero name or neighbourhood..."
-                class="w-full min-h-[52px] pl-12 pr-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface placeholder-light-on-surface-variant font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
+                className="w-full min-h-[52px] pl-12 pr-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface placeholder-light-on-surface-variant font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
               />
             </div>
           </label>
         </div>
 
-        <div class="md:col-span-3">
-          <label class="flex flex-col gap-2">
+        <div className="md:col-span-3">
+          <label className="flex flex-col gap-2">
             <span
               data-design-text-token="label-md"
-              class="font-label text-label-md text-light-on-surface"
+              className="font-label text-label-md text-light-on-surface"
             >
               City
             </span>
             <select
               id="food-hero-city"
-              class="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
+              className="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
             >
               <option value="all">All Cities</option>
               <option value="Bengaluru">Bengaluru</option>
@@ -83,17 +83,17 @@ const FoodHeroDirectory = () => (
           </label>
         </div>
 
-        <div class="md:col-span-3">
-          <label class="flex flex-col gap-2">
+        <div className="md:col-span-3">
+          <label className="flex flex-col gap-2">
             <span
               data-design-text-token="label-md"
-              class="font-label text-label-md text-light-on-surface"
+              className="font-label text-label-md text-light-on-surface"
             >
               Area / Locality
             </span>
             <select
               id="food-hero-area"
-              class="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
+              className="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
             >
               <option value="all">All Areas</option>
               <option value="Koramangala">Koramangala</option>
@@ -113,7 +113,7 @@ const FoodHeroDirectory = () => (
     >
       <div
         id="food-hero-grid"
-        class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
+        className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
       >
         {/* Food Hero Card 1: The Green Plate */}
         <article
@@ -124,26 +124,26 @@ const FoodHeroDirectory = () => (
           data-component-id="card-action"
           data-component-type="card"
           data-component-variant="action"
-          class="bg-light-surface-container border border-light-outline-variant rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-[transform,box-shadow] duration-card-hover flex flex-col justify-between gap-5 h-full"
+          className="bg-light-surface-container border border-light-outline-variant rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-[transform,box-shadow] duration-card-hover flex flex-col justify-between gap-5 h-full"
         >
           <div>
             <img
               src="/assets/images/vegetable-pulao.jpg"
               alt="Fresh Vegetable Pulao"
-              class="w-full aspect-[4/3] object-cover"
+              className="w-full aspect-[4/3] object-cover"
             />
-            <div class="p-6 flex flex-col gap-3">
-              <header class="flex items-start gap-3">
+            <div className="p-6 flex flex-col gap-3">
+              <header className="flex items-start gap-3">
                 <div>
                   <h3
                     data-design-text-token="title-lg"
-                    class="font-title text-title-lg text-light-on-surface"
+                    className="font-title text-title-lg text-light-on-surface"
                   >
                     Vegetable Pulao
                   </h3>
                   <p
                     data-design-text-token="body-md"
-                    class="font-body text-body-md text-light-on-surface-variant"
+                    className="font-body text-body-md text-light-on-surface-variant"
                   >
                     Food Hero: The Green Plate
                   </p>
@@ -153,10 +153,10 @@ const FoodHeroDirectory = () => (
                   data-component-type="badge"
                   data-component-variant="success"
                   role="status"
-                  class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0"
                 >
                   <span
-                    class="material-symbols-outlined text-label-md"
+                    className="material-symbols-outlined text-label-md"
                     aria-hidden="true"
                   >
                     check_circle
@@ -165,13 +165,13 @@ const FoodHeroDirectory = () => (
                 </span>
               </header>
               <div
-                class="flex flex-col gap-2 text-light-on-surface-variant pt-1"
+                className="flex flex-col gap-2 text-light-on-surface-variant pt-1"
               >
                 <p
-                  class="flex items-center gap-2 font-body text-body-md"
+                  className="flex items-center gap-2 font-body text-body-md"
                 >
                   <span
-                    class="material-symbols-outlined text-title-md text-light-primary"
+                    className="material-symbols-outlined text-title-md text-light-primary"
                     aria-hidden="true"
                   >
                     location_on
@@ -181,10 +181,10 @@ const FoodHeroDirectory = () => (
                   </span>
                 </p>
                 <p
-                  class="flex items-center gap-2 font-body text-body-md tabular-nums"
+                  className="flex items-center gap-2 font-body text-body-md tabular-nums"
                 >
                   <span
-                    class="material-symbols-outlined text-title-md text-light-primary"
+                    className="material-symbols-outlined text-title-md text-light-primary"
                     aria-hidden="true"
                   >
                     inventory_2
@@ -194,10 +194,10 @@ const FoodHeroDirectory = () => (
                   </span>
                 </p>
                 <p
-                  class="flex items-center gap-2 font-body text-body-md tabular-nums"
+                  className="flex items-center gap-2 font-body text-body-md tabular-nums"
                 >
                   <span
-                    class="material-symbols-outlined text-title-md text-light-primary"
+                    className="material-symbols-outlined text-title-md text-light-primary"
                     aria-hidden="true"
                   >
                     schedule
@@ -209,11 +209,11 @@ const FoodHeroDirectory = () => (
               </div>
             </div>
             <footer
-              class="px-6 pb-6 pt-2"
+              className="px-6 pb-6 pt-2"
             >
               <Link
                 href="/food-hero-detail"
-                class="w-full inline-flex items-center justify-center min-h-[52px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
+                className="w-full inline-flex items-center justify-center min-h-[52px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
               >
                 <span data-design-text-token="label-lg">View Details</span>
               </Link>
@@ -230,26 +230,26 @@ const FoodHeroDirectory = () => (
           data-component-id="card-action"
           data-component-type="card"
           data-component-variant="action"
-          class="bg-light-surface-container border border-light-outline-variant rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-[transform,box-shadow] duration-card-hover flex flex-col justify-between gap-5 h-full"
+          className="bg-light-surface-container border border-light-outline-variant rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-[transform,box-shadow] duration-card-hover flex flex-col justify-between gap-5 h-full"
         >
           <div>
             <img
               src="/assets/images/chapati-sabzi.jpg"
               alt="Freshly made whole-wheat chapatis stacked neatly"
-              class="w-full aspect-[4/3] object-cover"
+              className="w-full aspect-[4/3] object-cover"
             />
-            <div class="p-6 flex flex-col gap-3">
-              <header class="flex items-start justify-between gap-3">
+            <div className="p-6 flex flex-col gap-3">
+              <header className="flex items-start justify-between gap-3">
                 <div>
                   <h3
                     data-design-text-token="title-lg"
-                    class="font-title text-title-lg text-light-on-surface"
+                    className="font-title text-title-lg text-light-on-surface"
                   >
                     Chapati
                   </h3>
                   <p
                     data-design-text-token="body-md"
-                    class="font-body text-body-md text-light-on-surface-variant"
+                    className="font-body text-body-md text-light-on-surface-variant"
                   >
                     Food Hero: Sri Sai Mess
                   </p>
@@ -259,10 +259,10 @@ const FoodHeroDirectory = () => (
                   data-component-type="badge"
                   data-component-variant="warning"
                   role="status"
-                  class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm shrink-0"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm shrink-0"
                 >
                   <span
-                    class="material-symbols-outlined text-label-md"
+                    className="material-symbols-outlined text-label-md"
                     aria-hidden="true"
                   >
                     hourglass_top
@@ -271,13 +271,13 @@ const FoodHeroDirectory = () => (
                 </span>
               </header>
               <div
-                class="flex flex-col gap-2 text-light-on-surface-variant pt-1"
+                className="flex flex-col gap-2 text-light-on-surface-variant pt-1"
               >
                 <p
-                  class="flex items-center gap-2 font-body text-body-md"
+                  className="flex items-center gap-2 font-body text-body-md"
                 >
                   <span
-                    class="material-symbols-outlined text-title-md text-light-primary"
+                    className="material-symbols-outlined text-title-md text-light-primary"
                     aria-hidden="true"
                   >
                     location_on
@@ -287,10 +287,10 @@ const FoodHeroDirectory = () => (
                   </span>
                 </p>
                 <p
-                  class="flex items-center gap-2 font-body text-body-md tabular-nums"
+                  className="flex items-center gap-2 font-body text-body-md tabular-nums"
                 >
                   <span
-                    class="material-symbols-outlined text-title-md text-light-primary"
+                    className="material-symbols-outlined text-title-md text-light-primary"
                     aria-hidden="true"
                   >
                     inventory_2
@@ -300,10 +300,10 @@ const FoodHeroDirectory = () => (
                   </span>
                 </p>
                 <p
-                  class="flex items-center gap-2 font-body text-body-md tabular-nums"
+                  className="flex items-center gap-2 font-body text-body-md tabular-nums"
                 >
                   <span
-                    class="material-symbols-outlined text-title-md text-light-primary"
+                    className="material-symbols-outlined text-title-md text-light-primary"
                     aria-hidden="true"
                   >
                     schedule
@@ -315,11 +315,11 @@ const FoodHeroDirectory = () => (
               </div>
             </div>
             <footer
-              class="px-6 pb-6 pt-2"
+              className="px-6 pb-6 pt-2"
             >
               <Link
                 href="/food-hero-detail"
-                class="w-full inline-flex items-center justify-center min-h-[52px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
+                className="w-full inline-flex items-center justify-center min-h-[52px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
               >
                 <span data-design-text-token="label-lg">View Details</span>
               </Link>
@@ -336,26 +336,26 @@ const FoodHeroDirectory = () => (
           data-component-id="card-action"
           data-component-type="card"
           data-component-variant="action"
-          class="bg-light-surface-container border border-light-outline-variant rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-[transform,box-shadow] duration-card-hover flex flex-col justify-between gap-5 h-full"
+          className="bg-light-surface-container border border-light-outline-variant rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-[transform,box-shadow] duration-card-hover flex flex-col justify-between gap-5 h-full"
         >
           <div>
             <img
               src="/assets/images/dal-rice.jpg"
               alt="Warm Dal Rice packed in clean meal containers"
-              class="w-full aspect-[4/3] object-cover"
+              className="w-full aspect-[4/3] object-cover"
             />
-            <div class="p-6 flex flex-col gap-3">
-              <header class="flex items-start justify-between gap-3">
+            <div className="p-6 flex flex-col gap-3">
+              <header className="flex items-start justify-between gap-3">
                 <div>
                   <h3
                     data-design-text-token="title-lg"
-                    class="font-title text-title-lg text-light-on-surface"
+                    className="font-title text-title-lg text-light-on-surface"
                   >
                     Dal Rice
                   </h3>
                   <p
                     data-design-text-token="body-md"
-                    class="font-body text-body-md text-light-on-surface-variant"
+                    className="font-body text-body-md text-light-on-surface-variant"
                   >
                     Food Hero: Annapurna Kitchen
                   </p>
@@ -365,10 +365,10 @@ const FoodHeroDirectory = () => (
                   data-component-type="badge"
                   data-component-variant="success"
                   role="status"
-                  class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0"
                 >
                   <span
-                    class="material-symbols-outlined text-label-md"
+                    className="material-symbols-outlined text-label-md"
                     aria-hidden="true"
                   >
                     check_circle
@@ -377,13 +377,13 @@ const FoodHeroDirectory = () => (
                 </span>
               </header>
               <div
-                class="flex flex-col gap-2 text-light-on-surface-variant pt-1"
+                className="flex flex-col gap-2 text-light-on-surface-variant pt-1"
               >
                 <p
-                  class="flex items-center gap-2 font-body text-body-md"
+                  className="flex items-center gap-2 font-body text-body-md"
                 >
                   <span
-                    class="material-symbols-outlined text-title-md text-light-primary"
+                    className="material-symbols-outlined text-title-md text-light-primary"
                     aria-hidden="true"
                   >
                     location_on
@@ -393,10 +393,10 @@ const FoodHeroDirectory = () => (
                   </span>
                 </p>
                 <p
-                  class="flex items-center gap-2 font-body text-body-md tabular-nums"
+                  className="flex items-center gap-2 font-body text-body-md tabular-nums"
                 >
                   <span
-                    class="material-symbols-outlined text-title-md text-light-primary"
+                    className="material-symbols-outlined text-title-md text-light-primary"
                     aria-hidden="true"
                   >
                     inventory_2
@@ -406,10 +406,10 @@ const FoodHeroDirectory = () => (
                   </span>
                 </p>
                 <p
-                  class="flex items-center gap-2 font-body text-body-md tabular-nums"
+                  className="flex items-center gap-2 font-body text-body-md tabular-nums"
                 >
                   <span
-                    class="material-symbols-outlined text-title-md text-light-primary"
+                    className="material-symbols-outlined text-title-md text-light-primary"
                     aria-hidden="true"
                   >
                     schedule
@@ -421,11 +421,11 @@ const FoodHeroDirectory = () => (
               </div>
             </div>
             <footer
-              class="px-6 pb-6 pt-2"
+              className="px-6 pb-6 pt-2"
             >
               <Link
                 href="/food-hero-detail"
-                class="w-full inline-flex items-center justify-center min-h-[52px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
+                className="w-full inline-flex items-center justify-center min-h-[52px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
               >
                 <span data-design-text-token="label-lg">View Details</span>
               </Link>

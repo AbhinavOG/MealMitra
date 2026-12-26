@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { useEffect } from 'react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -13,63 +13,58 @@ import NGOSignUp from './pages/NGOSignUp';
 import AddSurplusFood from './pages/AddSurplusFood';
 import Settings from './pages/Settings';
 
-// Global reduced-motion handler
-useEffect(() => {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const style = document.createElement('style');
-  style.textContent = `
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
-  `;
-  document.head.appendChild(style);
-
-  // Disable all transitions on the prefers-reduced-motion change
-  prefersReducedMotion.addEventListener('change', (e) => {
-    const duration = e.matches ? '0.01ms' : '';
-    document.documentElement.style.setProperty(
-      '--transition-state-change',
-      duration
-    );
-    document.documentElement.style.setProperty(
-      '--transition-card-hover',
-      duration
-    );
-    document.documentElement.style.setProperty(
-      '--transition-surface-enter',
-      duration
-    );
-    document.documentElement.style.setProperty(
-      '--transition-surface-exit',
-      duration
-    );
-  });
-}, []);
-
 function App() {
-  const navigate = useNavigate();
-
-  // Global click outside handler for mobile nav
+  // Global reduced-motion handler and click-outside handler for mobile nav
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const style = document.createElement('style');
+    style.textContent = `
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const handleMotionChange = (e) => {
+      const duration = e.matches ? '0.01ms' : '';
+      document.documentElement.style.setProperty('--transition-state-change', duration);
+      document.documentElement.style.setProperty('--transition-card-hover', duration);
+      document.documentElement.style.setProperty('--transition-surface-enter', duration);
+      document.documentElement.style.setProperty('--transition-surface-exit', duration);
+    };
+
+    prefersReducedMotion.addEventListener('change', handleMotionChange);
+
     const handleClickOutside = (event) => {
       const mobileNav = document.getElementById('mobile-nav');
       const menuBtn = document.getElementById('mobile-menu-btn');
-      if (mobileNav && menuBtn && !mobileNav.contains(event.target) && !menuBtn.contains(event.target)) {
+      if (
+        mobileNav &&
+        menuBtn &&
+        !mobileNav.contains(event.target) &&
+        !menuBtn.contains(event.target)
+      ) {
         mobileNav.setAttribute('hidden', '');
         menuBtn.setAttribute('aria-expanded', 'false');
       }
     };
+
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+
+    return () => {
+      document.head.removeChild(style);
+      prefersReducedMotion.removeEventListener('change', handleMotionChange);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
   }, []);
 
   return (
     <BrowserRouter>
       <Navbar />
-      <main class="flex-1">
+      <main className="flex-1">
         <Routes>
           <Route path="/" element={<Homepage />} />
           <Route path="/join" element={<Join />} />

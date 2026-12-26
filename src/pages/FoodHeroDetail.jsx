@@ -40,56 +40,56 @@ const FoodHeroDetail = () => {
   const data = foodHeroData[id] || foodHeroData['1'];
 
   return (
-    <main class="flex-1 mm-page-enter">
+    <main className="flex-1 mm-page-enter">
       {/* Page Header */}
-      <div class="mb-8">
+      <div className="mb-8">
         <h1
           data-design-text-token="display-lg"
-          class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface"
+          className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface"
         >
           {data.name}
         </h1>
         <p
           data-design-text-token="body-lg"
-          class="font-body text-body-lg text-light-on-surface-variant mt-2"
+          className="font-body text-body-lg text-light-on-surface-variant mt-2"
         >
           {data.foodHero}
         </p>
       </div>
 
       {/* Food Hero Image */}
-      <section class="mb-8">
+      <section className="mb-8">
         <img
           src={data.image}
           alt={data.name}
-          class="w-full rounded-lg aspect-[4/3] object-cover mb-6"
+          className="w-full rounded-lg aspect-[4/3] object-cover mb-6"
           loading="lazy"
         />
       </section>
 
       {/* Food Details Section */}
-      <section class="bg-light-surface-container border border-light-outline-variant rounded-lg p-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <section className="bg-light-surface-container border border-light-outline-variant rounded-lg p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Left Column: Details */}
           <div>
             <h2
               data-design-text-token="headline-md"
-              class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface mb-6"
+              className="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface mb-6"
             >
               Details
             </h2>
 
-            <div class="grid grid-cols-2 gap-4 mb-6">
+            <div className="grid grid-cols-2 gap-4 mb-6">
               <div>
                 <p
                   data-design-text-token="label-md"
-                  class="font-label text-label-md text-light-on-surface-variant mb-1"
+                  className="font-label text-label-md text-light-on-surface-variant mb-1"
                 >
                   Quantity
                 </p>
                 <p
                   data-design-text-token="body-md"
-                  class="font-body text-body-md text-light-on-surface"
+                  className="font-body text-body-md text-light-on-surface"
                 >
                   {data.quantity}
                 </p>
@@ -97,13 +97,13 @@ const FoodHeroDetail = () => {
               <div>
                 <p
                   data-design-text-token="label-md"
-                  class="font-label text-label-md text-light-on-surface-variant mb-1"
+                  className="font-label text-label-md text-light-on-surface-variant mb-1"
                 >
                   Best Before
                 </p>
                 <p
                   data-design-text-token="body-md"
-                  class="font-body text-body-md text-light-on-surface"
+                  className="font-body text-body-md text-light-on-surface"
                 >
                   {data.bestBefore}
                 </p>
@@ -113,38 +113,38 @@ const FoodHeroDetail = () => {
             <div>
               <p
                 data-design-text-token="label-md"
-                class="font-label text-label-md text-light-on-surface-variant mb-1"
+                className="font-label text-label-md text-light-on-surface-variant mb-1"
               >
                 Location
                 </p>
                 <p
                   data-design-text-token="body-md"
-                  class="font-body text-body-md text-light-on-surface"
+                  className="font-body text-body-md text-light-on-surface"
                 >
                   {data.location}
                 </p>
               </div>
 
-            <div class="mt-6">
+            <div className="mt-6">
               <p
                 data-design-text-token="label-md"
-                class="font-label text-label-md text-light-on-surface-variant mb-1"
+                className="font-label text-label-md text-light-on-surface-variant mb-1"
               >
                 Description
               </p>
               <p
                 data-design-text-token="body-md"
-                class="font-body text-body-md text-light-on-surface"
+                className="font-body text-body-md text-light-on-surface"
               >
                 {data.description}
               </p>
             </div>
 
             {/* Status Badge */}
-            <div class="mt-6">
+            <div className="mt-6">
               <p
                 data-design-text-token="label-md"
-                class="font-label text-label-md text-light-on-surface-variant mb-2"
+                className="font-label text-label-md text-light-on-surface-variant mb-2"
               >
                 Status
               </p>
@@ -161,17 +161,17 @@ const FoodHeroDetail = () => {
           <div>
             <h2
               data-design-text-token="headline-md"
-              class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface mb-6"
+              className="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface mb-6"
             >
               Action
             </h2>
 
-            <div class="space-y-3">
+            <div className="space-y-3">
               <Button
                 variant="primary"
                 data-design-text-token="label-lg"
               >
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   volunteer_activism
                 </span>
                 <span data-design-text-token="label-lg">Claim This Food</span>
@@ -181,7 +181,7 @@ const FoodHeroDetail = () => {
                 variant="secondary"
                 data-design-text-token="label-lg"
               >
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   schedule
                 </span>
                 <span data-design-text-token="label-lg">Schedule Collection</span>
@@ -189,21 +189,21 @@ const FoodHeroDetail = () => {
             </div>
 
             {/* Contact Info */}
-            <div class="pt-6 border-t border-light-outline-variant">
+            <div className="pt-6 border-t border-light-outline-variant">
               <h3
                 data-design-text-token="title-md"
-                class="font-title text-title-md text-light-on-surface mb-4"
+                className="font-title text-title-md text-light-on-surface mb-4"
               >
                 Contact
               </h3>
 
-              <div class="grid grid-cols-2 gap-3 text-light-on-surface-variant">
+              <div className="grid grid-cols-2 gap-3 text-light-on-surface-variant">
                 <div>
                   <p
-                    class="font-body text-body-md mb-1"
+                    className="font-body text-body-md mb-1"
                   >
                     <span
-                      class="material-symbols-outlined text-title-md text-light-primary shrink-0"
+                      className="material-symbols-outlined text-title-md text-light-primary shrink-0"
                       aria-hidden="true"
                     >
                       phone
@@ -213,10 +213,10 @@ const FoodHeroDetail = () => {
                 </div>
                 <div>
                   <p
-                    class="font-body text-body-md mb-1"
+                    className="font-body text-body-md mb-1"
                   >
                     <span
-                      class="material-symbols-outlined text-title-md text-light-primary shrink-0"
+                      className="material-symbols-outlined text-title-md text-light-primary shrink-0"
                       aria-hidden="true"
                     >
                       location_on

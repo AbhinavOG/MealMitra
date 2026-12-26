@@ -23,20 +23,20 @@ const SignUp = () => {
   };
 
   return (
-    <main class="flex-1 mm-page-enter">
+    <main className="flex-1 mm-page-enter">
       {/* Sign Up Section */}
-      <section class="min-h-screen flex items-center justify-center bg-light-surface-container">
-        <div class="bg-light-surface border border-light-outline-variant rounded-lg p-8 sm:p-12 max-w-md w-full">
+      <section className="min-h-screen flex items-center justify-center bg-light-surface-container">
+        <div className="bg-light-surface border border-light-outline-variant rounded-lg p-8 sm:p-12 max-w-md w-full">
           <h2
             data-design-text-token="display-md"
-            class="font-display text-display-md-mobile md:text-display-lg text-light-on-surface text-center mb-8"
+            className="font-display text-display-md-mobile md:text-display-lg text-light-on-surface text-center mb-8"
           >
             Create Account
           </h2>
 
           {error && (
             <p
-              class="bg-light-error-container text-light-on-error-container rounded-md p-3 mb-6 text-center"
+              className="bg-light-error-container text-light-on-error-container rounded-md p-3 mb-6 text-center"
             >
               {error}
             </p>
@@ -44,13 +44,13 @@ const SignUp = () => {
 
           <form
             onSubmit={handleSubmit}
-            class="space-y-6"
+            className="space-y-6"
             aria-label="Sign up form"
           >
             <div>
               <label
                 data-design-text-token="label-md"
-                class="block text-label-md text-light-on-surface mb-2"
+                className="block text-label-md text-light-on-surface mb-2"
               >
                 Full Name
               </label>
@@ -66,7 +66,7 @@ const SignUp = () => {
             <div>
               <label
                 data-design-text-token="label-md"
-                class="block text-label-md text-light-on-surface mb-2"
+                className="block text-label-md text-light-on-surface mb-2"
               >
                 Email address
               </label>
@@ -83,7 +83,7 @@ const SignUp = () => {
             <div>
               <label
                 data-design-text-token="label-md"
-                class="block text-label-md text-light-on-surface mb-2"
+                className="block text-label-md text-light-on-surface mb-2"
               >
                 Phone Number
               </label>
@@ -96,11 +96,11 @@ const SignUp = () => {
               />
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3">
               <div>
                 <label
                   data-design-text-token="label-md"
-                  class="block text-label-md text-light-on-surface mb-2"
+                  className="block text-label-md text-light-on-surface mb-2"
                 >
                   Role
                 </label>
@@ -108,7 +108,7 @@ const SignUp = () => {
                   id="sign-up-role"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  class="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
+                  className="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
                 >
                   <option value="ngo">I'm an NGO</option>
                   <option value="food-hero">I'm a Food Hero</option>
@@ -117,13 +117,13 @@ const SignUp = () => {
               <div>
                 <label
                   data-design-text-token="label-md"
-                  class="block text-label-md text-light-on-surface mb-2"
+                  className="block text-label-md text-light-on-surface mb-2"
                 >
                   Location
                 </label>
                 <select
                   id="sign-up-location"
-                  class="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
+                  className="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
                 >
                   <option value="Bengaluru">Bengaluru</option>
                   <option value="Mumbai">Mumbai</option>
@@ -133,7 +133,7 @@ const SignUp = () => {
               </div>
             </div>
 
-            <Button type="submit" class="w-full">
+            <Button type="submit" className="w-full">
               Continue
             </Button>
           </form>

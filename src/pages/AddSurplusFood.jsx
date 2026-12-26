@@ -25,20 +25,20 @@ const AddSurplusFood = () => {
   };
 
   return (
-    <main class="flex-1 mm-page-enter">
+    <main className="flex-1 mm-page-enter">
       {/* Add Surplus Food Section */}
-      <section class="min-h-screen flex items-center justify-center bg-light-surface-container">
-        <div class="bg-light-surface border border-light-outline-variant rounded-lg p-8 sm:p-12 max-w-md w-full">
+      <section className="min-h-screen flex items-center justify-center bg-light-surface-container">
+        <div className="bg-light-surface border border-light-outline-variant rounded-lg p-8 sm:p-12 max-w-md w-full">
           <h2
             data-design-text-token="display-md"
-            class="font-display text-display-md-mobile md:text-display-lg text-light-on-surface text-center mb-8"
+            className="font-display text-display-md-mobile md:text-display-lg text-light-on-surface text-center mb-8"
           >
             Share Surplus Food
           </h2>
 
           {error && (
             <p
-              class="bg-light-error-container text-light-on-error-container rounded-md p-3 mb-6 text-center"
+              className="bg-light-error-container text-light-on-error-container rounded-md p-3 mb-6 text-center"
             >
               {error}
             </p>
@@ -46,13 +46,13 @@ const AddSurplusFood = () => {
 
           <form
             onSubmit={handleSubmit}
-            class="space-y-6"
+            className="space-y-6"
             aria-label="Add surplus food form"
           >
             <div>
               <label
                 data-design-text-token="label-md"
-                class="block text-label-md text-light-on-surface mb-2"
+                className="block text-label-md text-light-on-surface mb-2"
               >
               </label>
               <Input
@@ -68,7 +68,7 @@ const AddSurplusFood = () => {
             <div>
               <label
                 data-design-text-token="label-md"
-                class="block text-label-md text-light-on-surface mb-2"
+                className="block text-label-md text-light-on-surface mb-2"
               >
                 Description
               </label>
@@ -81,11 +81,11 @@ const AddSurplusFood = () => {
               />
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3">
               <div>
                 <label
                   data-design-text-token="label-md"
-                  class="block text-label-md text-light-on-surface mb-2"
+                  className="block text-label-md text-light-on-surface mb-2"
                 >
                   Quantity
                 </label>
@@ -100,7 +100,7 @@ const AddSurplusFood = () => {
               <div>
                 <label
                   data-design-text-token="label-md"
-                  class="block text-label-md text-light-on-surface mb-2"
+                  className="block text-label-md text-light-on-surface mb-2"
                 >
                   Best Before
                 </label>
@@ -117,13 +117,13 @@ const AddSurplusFood = () => {
             <div>
               <label
                 data-design-text-token="label-md"
-                class="block text-label-md text-light-on-surface mb-2"
+                className="block text-label-md text-light-on-surface mb-2"
               >
                 Food Type
               </label>
-              <div class="space-2">
+              <div className="space-2">
                 <label
-                  class="flex items-center gap-2 rounded-md bg-light-surface border border-light-outline px-4 py-2"
+                  className="flex items-center gap-2 rounded-md bg-light-surface border border-light-outline px-4 py-2"
                 >
                   <input
                     type="radio"
@@ -131,12 +131,12 @@ const AddSurplusFood = () => {
                     value="meal"
                     checked={foodHeroType === 'meal'}
                     onChange={() => setFoodHeroType('meal')}
-                    class="rounded border-light-outline w-4 h-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    className="rounded border-light-outline w-4 h-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                   />
-                  <span class="font-label text-label-md text-light-on-surface">Meal</span>
+                  <span className="font-label text-label-md text-light-on-surface">Meal</span>
                 </label>
                 <label
-                  class="flex items-center gap-2 rounded-md bg-light-surface border border-light-outline px-4 py-2"
+                  className="flex items-center gap-2 rounded-md bg-light-surface border border-light-outline px-4 py-2"
                 >
                   <input
                     type="radio"
@@ -144,14 +144,14 @@ const AddSurplusFood = () => {
                     value="surplus"
                     checked={foodHeroType === 'surplus'}
                     onChange={() => setFoodHeroType('surplus')}
-                    class="rounded border-light-outline w-4 h-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    className="rounded border-light-outline w-4 h-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                   />
-                  <span class="font-label text-label-md text-light-on-secondary">Surplus</span>
+                  <span className="font-label text-label-md text-light-on-secondary">Surplus</span>
                 </label>
               </div>
             </div>
 
-            <Button type="submit" class="w-full">
+            <Button type="submit" className="w-full">
               Share Food
             </Button>
           </form>

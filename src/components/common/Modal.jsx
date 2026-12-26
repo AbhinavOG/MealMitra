@@ -28,7 +28,7 @@ const Modal = ({ className, children, isOpen = true, onRequestClose, ...props })
           onClick={handleClose}
           aria-label="Close modal"
         >
-          <span class="material-symbols-outlined" aria-hidden="true">
+          <span className="material-symbols-outlined" aria-hidden="true">
             cancel
           </span>
         </button>
