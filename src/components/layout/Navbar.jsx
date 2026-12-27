@@ -12,6 +12,12 @@ const Navbar = () => {
   const location = useLocation();
 
   const isActive = (path) => (location.pathname === path ? 'page' : undefined);
+  const navClass = (path, base) =>
+    `${base} ${
+      isActive(path)
+        ? 'bg-light-primary-container text-light-on-primary-container'
+        : 'text-light-on-surface hover:bg-light-surface-container'
+    }`;
   const closeMenu = () => setIsMenuOpen(false);
 
   const toggleMenu = () => {
@@ -191,21 +197,21 @@ const Navbar = () => {
           <Link
             to="/"
             aria-current={isActive('/')}
-            className="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]"
+            className={navClass('/', 'inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-md font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]')}
           >
             <span data-design-text-token="label-md">Home</span>
           </Link>
           <Link
             to="/ngo-directory"
             aria-current={isActive('/ngo-directory')}
-            className="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-md text-light-on-surface hover:bg-light-surface-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]"
+            className={navClass('/ngo-directory', 'inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-md font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]')}
           >
             <span data-design-text-token="label-md">NGOs</span>
           </Link>
           <Link
             to="/food-hero-directory"
             aria-current={isActive('/food-hero-directory')}
-            className="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-md text-light-on-surface hover:bg-light-surface-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]"
+            className={navClass('/food-hero-directory', 'inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-md font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]')}
           >
             <span data-design-text-token="label-md">Food Heroes</span>
           </Link>
@@ -331,7 +337,7 @@ const Navbar = () => {
           to="/"
           onClick={closeMenu}
           aria-current={isActive('/')}
-          className="flex items-center gap-2 min-h-[48px] px-4 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg"
+          className={navClass('/', 'flex items-center gap-2 min-h-[48px] px-4 rounded-md font-label text-label-lg')}
         >
           Home
         </Link>
@@ -339,7 +345,7 @@ const Navbar = () => {
           to="/ngo-directory"
           onClick={closeMenu}
           aria-current={isActive('/ngo-directory')}
-          className="flex items-center gap-2 min-h-[48px] px-4 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg"
+          className={navClass('/ngo-directory', 'flex items-center gap-2 min-h-[48px] px-4 rounded-md font-label text-label-lg')}
         >
           NGOs
         </Link>
@@ -347,7 +353,7 @@ const Navbar = () => {
           to="/food-hero-directory"
           onClick={closeMenu}
           aria-current={isActive('/food-hero-directory')}
-          className="flex items-center gap-2 min-h-[48px] px-4 rounded-md text-light-on-surface hover:bg-light-surface-container font-label text-label-lg"
+          className={navClass('/food-hero-directory', 'flex items-center gap-2 min-h-[48px] px-4 rounded-md font-label text-label-lg')}
         >
           Food Heroes
         </Link>
