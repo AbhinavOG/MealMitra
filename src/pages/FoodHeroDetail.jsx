@@ -189,6 +189,9 @@ const FoodHeroDetail = () => {
                 </span>
                 <span data-design-text-token="label-lg">Schedule Collection</span>
               </Button>
+              <p className="text-body-sm text-light-on-surface-variant">
+                Demo only — collection requests are not sent.
+              </p>
             </div>
 
             {/* Contact Info */}

@@ -155,6 +155,9 @@ const AddSurplusFood = () => {
               Share Food
             </Button>
           </form>
+          <p className="text-body-sm text-light-on-surface-variant text-center mt-6">
+            Demo only — listings are not saved.
+          </p>
         </div>
       </section>
     </main>

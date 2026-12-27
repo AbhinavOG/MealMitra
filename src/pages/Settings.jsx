@@ -14,12 +14,6 @@ const Settings = () => {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleSave = (e) => {
-    e.preventDefault();
-    setError('');
-    // TODO: Implement settings save
-  };
-
   const handleChangePassword = (e) => {
     e.preventDefault();
     if (password !== confirmPassword) {
@@ -27,8 +21,7 @@ const Settings = () => {
       return;
     }
     setError('');
-    // TODO: Implement password change
-    alert('Password updated successfully');
+    // Demo only: no password change is performed
   };
 
   return (
@@ -234,6 +227,9 @@ const Settings = () => {
             </div>
           </div>
         </div>
+        <p className="text-body-sm text-light-on-surface-variant text-center mt-8">
+          Demo only — settings and passwords are not saved.
+        </p>
       </section>
     </main>
   );

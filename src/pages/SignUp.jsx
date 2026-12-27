@@ -137,6 +137,9 @@ const SignUp = () => {
               Continue
             </Button>
           </form>
+          <p className="text-body-sm text-light-on-surface-variant text-center mt-6">
+            Demo only — details are not saved.
+          </p>
         </div>
       </section>
     </main>

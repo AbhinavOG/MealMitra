@@ -1,28 +1,44 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const headerRef = useRef(null);
+  const location = useLocation();
 
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const isActive = (path) => (location.pathname === path ? 'page' : undefined);
+  const closeMenu = () => setIsMenuOpen(false);
 
-  const handleClickOutside = (event) => {
-    const mobileNav = document.getElementById('mobile-nav');
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    if (mobileNav && menuBtn && !mobileNav.contains(event.target) && !menuBtn.contains(event.target)) {
-      setIsMenuOpen(false);
-      mobileNav.setAttribute('hidden', '');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    }
+  const toggleMenu = () => {
+    setIsMenuOpen((open) => !open);
+    setIsNotifOpen(false);
+  };
+
+  const toggleNotifications = () => {
+    setIsNotifOpen((open) => !open);
+    setIsMenuOpen(false);
   };
 
   useEffect(() => {
+    setIsMenuOpen(false);
+    setIsNotifOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setIsMenuOpen(false);
+        setIsNotifOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   return (
     <header
+      ref={headerRef}
       className="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
@@ -102,19 +118,21 @@ const Navbar = () => {
         >
           <Link
             to="/"
-            aria-current="page"
+            aria-current={isActive('/')}
             className="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]"
           >
             <span data-design-text-token="label-md">Home</span>
           </Link>
           <Link
             to="/ngo-directory"
+            aria-current={isActive('/ngo-directory')}
             className="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-md text-light-on-surface hover:bg-light-surface-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]"
           >
             <span data-design-text-token="label-md">NGOs</span>
           </Link>
           <Link
             to="/food-hero-directory"
+            aria-current={isActive('/food-hero-directory')}
             className="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-md text-light-on-surface hover:bg-light-surface-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]"
           >
             <span data-design-text-token="label-md">Food Heroes</span>
@@ -127,7 +145,8 @@ const Navbar = () => {
             <button
               id="notif-btn"
               type="button"
-              aria-expanded="false"
+              onClick={toggleNotifications}
+              aria-expanded={isNotifOpen}
               aria-controls="notif-dropdown"
               aria-label="Notifications (3 unread)"
               className="relative inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]"
@@ -148,7 +167,7 @@ const Navbar = () => {
             </button>
             <div
               id="notif-dropdown"
-              hidden
+              hidden={!isNotifOpen}
               className="mm-dropdown-panel absolute right-0 mt-2 w-80 bg-light-surface border border-light-outline-variant rounded-lg p-4 z-50 flex flex-col gap-3"
             >
               <div className="flex items-center justify-between border-b border-light-outline-variant pb-2">
@@ -196,8 +215,8 @@ const Navbar = () => {
             </div>
           </div>
 
-          <button
-            type="button"
+          <Link
+            to="/settings"
             aria-label="Settings"
             className="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]"
           >
@@ -207,14 +226,15 @@ const Navbar = () => {
             >
               settings
             </span>
-          </button>
+          </Link>
         </div>
 
         {/* Mobile Menu Button (lg: hidden) */}
         <button
           id="mobile-menu-btn"
           type="button"
-          aria-expanded="false"
+          onClick={toggleMenu}
+          aria-expanded={isMenuOpen}
           aria-controls="mobile-nav"
           aria-label="Open navigation menu"
           className="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant transition-[transform,colors] duration-state-change active:scale-[0.98]"
@@ -237,25 +257,32 @@ const Navbar = () => {
       >
         <Link
           to="/"
-          aria-current="page"
+          onClick={closeMenu}
+          aria-current={isActive('/')}
           className="flex items-center gap-2 min-h-[48px] px-4 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg"
         >
           Home
         </Link>
         <Link
           to="/ngo-directory"
+          onClick={closeMenu}
+          aria-current={isActive('/ngo-directory')}
           className="flex items-center gap-2 min-h-[48px] px-4 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg"
         >
           NGOs
         </Link>
         <Link
           to="/food-hero-directory"
+          onClick={closeMenu}
+          aria-current={isActive('/food-hero-directory')}
           className="flex items-center gap-2 min-h-[48px] px-4 rounded-md text-light-on-surface hover:bg-light-surface-container font-label text-label-lg"
         >
           Food Heroes
         </Link>
         <Link
           to="/join"
+          onClick={closeMenu}
+          aria-current={isActive('/join')}
           className="flex items-center justify-center gap-2 min-h-[52px] px-4 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg"
         >
           Login / Join

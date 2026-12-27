@@ -1,7 +1,22 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { assetUrl } from '../utils/assetUrl';
 
-const FoodHeroDirectory = () => (
+const FoodHeroDirectory = () => {
+  const [search, setSearch] = useState('');
+  const [city, setCity] = useState('all');
+  const [area, setArea] = useState('all');
+
+  const matches = (haystack, cardCity, cardArea) => {
+    const query = search.toLowerCase().trim();
+    return (
+      (!query || haystack.includes(query)) &&
+      (city === 'all' || cardCity === city) &&
+      (area === 'all' || cardArea === area)
+    );
+  };
+
+  return (
   <main className="flex-1 mm-page-enter">
     {/* Page Header */}
     <div className="relative overflow-hidden rounded-xl border border-light-outline-variant mb-8 px-4 sm:px-6 lg:px-8 py-8">
@@ -55,7 +70,10 @@ const FoodHeroDirectory = () => (
                 search
               </span>
               <input
+                id="food-hero-search"
                 type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by Food Hero name or neighbourhood..."
                 className="w-full min-h-[52px] pl-12 pr-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface placeholder-light-on-surface-variant font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
               />
@@ -73,6 +91,8 @@ const FoodHeroDirectory = () => (
             </span>
             <select
               id="food-hero-city"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
               className="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
             >
               <option value="all">All Cities</option>
@@ -94,6 +114,8 @@ const FoodHeroDirectory = () => (
             </span>
             <select
               id="food-hero-area"
+              value={area}
+              onChange={(e) => setArea(e.target.value)}
               className="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
             >
               <option value="all">All Areas</option>
@@ -122,6 +144,7 @@ const FoodHeroDirectory = () => (
           data-city="Bengaluru"
           data-area="Koramangala"
           data-search="the green plate koramangala bengaluru vegetable pulao"
+          hidden={!matches('the green plate koramangala bengaluru vegetable pulao', 'Bengaluru', 'Koramangala')}
           data-component-id="card-action"
           data-component-type="card"
           data-component-variant="action"
@@ -228,6 +251,7 @@ const FoodHeroDirectory = () => (
           data-city="Bengaluru"
           data-area="Indiranagar"
           data-search="sri sai mess indiranagar bengaluru chapati"
+          hidden={!matches('sri sai mess indiranagar bengaluru chapati', 'Bengaluru', 'Indiranagar')}
           data-component-id="card-action"
           data-component-type="card"
           data-component-variant="action"
@@ -334,6 +358,7 @@ const FoodHeroDirectory = () => (
           data-city="Bengaluru"
           data-area="BTM Layout"
           data-search="annapurna kitchen btm layout bengaluru dal rice"
+          hidden={!matches('annapurna kitchen btm layout bengaluru dal rice', 'Bengaluru', 'BTM Layout')}
           data-component-id="card-action"
           data-component-type="card"
           data-component-variant="action"
@@ -436,6 +461,7 @@ const FoodHeroDirectory = () => (
       </div>
     </section>
   </main>
-);
+  );
+};
 
 export default FoodHeroDirectory;

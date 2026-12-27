@@ -11,9 +11,8 @@ const NGOSignIn = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // TODO: Implement auth sign in
+    // Demo-only flow: no authentication is performed
     setError('');
-    // Simulate successful sign in
     navigate('/ngo-directory');
   };
 
@@ -80,6 +79,9 @@ const NGOSignIn = () => {
               Sign In
             </Button>
           </form>
+          <p className="text-body-sm text-light-on-surface-variant text-center mt-6">
+            Demo only — no sign-in or account check is performed.
+          </p>
 
           <div className="text-center mt-6">
             <p

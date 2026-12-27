@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const NGODirectory = () => {
-  const [ngos, setNgos] = useState([
+  const ngos = [
     {
       id: 1,
       name: 'Asha Kiran Foundation',
@@ -58,51 +58,27 @@ const NGODirectory = () => {
       address: 'Block K-12, Lajpat Nagar II, New Delhi 110024',
       status: 'Expired',
     },
-  ]);
+  ];
 
-  useEffect(() => {
-    // Filter state
-    const filterNgos = () => {
-      const searchInput = document.getElementById('ngo-search');
-      const citySelect = document.getElementById('ngo-city');
-      const areaSelect = document.getElementById('ngo-area');
-      const cards = document.querySelectorAll('[data-ngo-card]');
-      const emptyBox = document.getElementById('ngo-empty');
+  const [search, setSearch] = useState('');
+  const [city, setCity] = useState('all');
+  const [area, setArea] = useState('all');
 
-      let q = (searchInput?.value || '').toLowerCase().trim();
-      const city = citySelect?.value;
-      const area = areaSelect?.value;
-      let visibleCount = 0;
+  const resetFilters = () => {
+    setSearch('');
+    setCity('all');
+    setArea('all');
+  };
 
-      cards.forEach((card) => {
-        const cardQ = card.getAttribute('data-search')?.toLowerCase() || '';
-        const matchSearch = !q || cardQ.indexOf(q) !== -1;
-        const matchCity = city === 'all' || card.getAttribute('data-city') === city;
-        const matchArea = area === 'all' || card.getAttribute('data-area') === area;
-
-        if (matchSearch && matchCity && matchArea) {
-          card.removeAttribute('hidden');
-          visibleCount++;
-        } else {
-          card.setAttribute('hidden', '');
-        }
-      });
-
-      if (visibleCount === 0 && emptyBox) {
-        emptyBox.removeAttribute('hidden');
-      } else if (emptyBox) {
-        emptyBox.setAttribute('hidden', '');
-      }
-    };
-
-    const searchInput = document.getElementById('ngo-search');
-    const citySelect = document.getElementById('ngo-city');
-    const areaSelect = document.getElementById('ngo-area');
-
-    if (searchInput) searchInput.addEventListener('input', filterNgos);
-    if (citySelect) citySelect.addEventListener('change', filterNgos);
-    if (areaSelect) areaSelect.addEventListener('change', filterNgos);
-  }, []);
+  const query = search.toLowerCase().trim();
+  const visibleNgos = ngos.filter((ngo) => {
+    const haystack = `${ngo.name} ${ngo.area} ${ngo.description}`.toLowerCase();
+    return (
+      (!query || haystack.includes(query)) &&
+      (city === 'all' || ngo.city === city) &&
+      (area === 'all' || ngo.area === area)
+    );
+  });
 
   return (
     <main className="flex-1 mm-page-enter">
@@ -151,6 +127,8 @@ const NGODirectory = () => {
                 <input
                   id="ngo-search"
                   type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search by NGO name or neighbourhood..."
                   className="w-full min-h-[52px] pl-12 pr-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface placeholder-light-on-surface-variant font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
                 />
@@ -168,6 +146,8 @@ const NGODirectory = () => {
               </span>
               <select
                 id="ngo-city"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
                 className="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
               >
                 <option value="all">All Cities</option>
@@ -189,6 +169,8 @@ const NGODirectory = () => {
               </span>
               <select
                 id="ngo-area"
+                value={area}
+                onChange={(e) => setArea(e.target.value)}
                 className="w-full min-h-[52px] px-4 py-3 rounded-md bg-light-surface border border-light-outline text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none"
               >
                 <option value="all">All Areas</option>
@@ -211,7 +193,7 @@ const NGODirectory = () => {
           id="ngo-grid"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
         >
-          {ngos.map((ngo) => (
+          {visibleNgos.map((ngo) => (
             <article
               key={ngo.id}
               data-ngo-card
@@ -303,10 +285,14 @@ const NGODirectory = () => {
           ))}
         </div>
 
+        <p className="text-body-sm text-light-on-surface-variant text-center mt-6">
+          Demo only — connection requests are not sent.
+        </p>
+
         {/* Empty State */}
         <div
           id="ngo-empty"
-          hidden
+          hidden={visibleNgos.length > 0}
           className="bg-light-surface-container border border-light-outline-variant rounded-xl p-12 text-center max-w-xl mx-auto my-8 flex flex-col items-center gap-4"
         >
           <span
@@ -334,6 +320,7 @@ const NGODirectory = () => {
           <button
             id="ngo-reset"
             type="button"
+            onClick={resetFilters}
             className="min-h-[52px] px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
           >
             <span data-design-text-token="label-lg">Reset Filters</span>
