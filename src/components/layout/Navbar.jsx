@@ -1,9 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
+const CITIES = ['Bengaluru', 'Mumbai', 'Hyderabad', 'Delhi'];
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const [isCityOpen, setIsCityOpen] = useState(false);
+  const [city, setCity] = useState('Bengaluru');
   const headerRef = useRef(null);
   const location = useLocation();
 
@@ -13,16 +17,30 @@ const Navbar = () => {
   const toggleMenu = () => {
     setIsMenuOpen((open) => !open);
     setIsNotifOpen(false);
+    setIsCityOpen(false);
   };
 
   const toggleNotifications = () => {
     setIsNotifOpen((open) => !open);
     setIsMenuOpen(false);
+    setIsCityOpen(false);
+  };
+
+  const toggleCity = () => {
+    setIsCityOpen((open) => !open);
+    setIsMenuOpen(false);
+    setIsNotifOpen(false);
+  };
+
+  const selectCity = (selected) => {
+    setCity(selected);
+    setIsCityOpen(false);
   };
 
   useEffect(() => {
     setIsMenuOpen(false);
     setIsNotifOpen(false);
+    setIsCityOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -30,10 +48,22 @@ const Navbar = () => {
       if (headerRef.current && !headerRef.current.contains(event.target)) {
         setIsMenuOpen(false);
         setIsNotifOpen(false);
+        setIsCityOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        setIsNotifOpen(false);
+        setIsCityOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   return (
@@ -89,27 +119,69 @@ const Navbar = () => {
         </Link>
 
         {/* Location Selector (md: visible) */}
-        <label
-          className="hidden md:flex items-center gap-1.5 bg-light-surface-container border border-light-outline-variant rounded-md px-3 min-h-[48px]"
-        >
-          <span
-            className="material-symbols-outlined text-light-primary text-title-md"
-            aria-hidden="true"
+        <div className="relative hidden md:block">
+          <button
+            id="city-btn"
+            type="button"
+            onClick={toggleCity}
+            aria-haspopup="menu"
+            aria-expanded={isCityOpen}
+            aria-controls="city-dropdown"
+            aria-label={`Select city, currently ${city}`}
+            className="flex items-center gap-1.5 bg-light-surface-container border border-light-outline-variant rounded-md px-3 min-h-[48px] hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]"
           >
-            location_on
-          </span>
-          <span className="sr-only">Select city</span>
-          <select
-            aria-label="City location"
-            defaultValue="Bengaluru"
-            className="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-light-on-surface focus:ring-0 cursor-pointer"
+            <span
+              className="material-symbols-outlined text-light-primary text-title-md"
+              aria-hidden="true"
+            >
+              location_on
+            </span>
+            <span className="font-label text-label-md text-light-on-surface">
+              {city}
+            </span>
+            <span
+              className={`material-symbols-outlined text-light-on-surface-variant text-title-md transition-transform duration-state-change ${isCityOpen ? 'rotate-180' : ''}`}
+              aria-hidden="true"
+            >
+              expand_more
+            </span>
+          </button>
+          <div
+            id="city-dropdown"
+            role="menu"
+            aria-label="Select city"
+            hidden={!isCityOpen}
+            className="mm-dropdown-panel absolute left-0 top-full mt-2 w-48 bg-light-surface border border-light-outline-variant rounded-lg p-2 z-50"
           >
-            <option value="Bengaluru">Bengaluru</option>
-            <option>Mumbai</option>
-            <option>Hyderabad</option>
-            <option>Delhi</option>
-          </select>
-        </label>
+            {CITIES.map((option) => {
+              const selected = city === option;
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={selected}
+                  onClick={() => selectCity(option)}
+                  className={`w-full min-h-[44px] px-3 rounded-md flex items-center justify-between text-left font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
+                    selected
+                      ? 'bg-light-primary-container text-light-on-primary-container'
+                      : 'text-light-on-surface hover:bg-light-surface-container'
+                  }`}
+                >
+                  <span>{option}</span>
+                  {selected && (
+                    <span
+                      className="material-symbols-outlined text-light-primary text-title-md"
+                      aria-hidden="true"
+                    >
+                      check
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         {/* Desktop Navigation (lg: visible) */}
         <nav
