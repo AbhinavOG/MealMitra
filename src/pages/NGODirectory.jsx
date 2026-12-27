@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 
 const NGODirectory = () => {
   const ngos = [
@@ -12,7 +11,6 @@ const NGODirectory = () => {
         'Collects freshly cooked vegetarian meals daily for community shelters and senior care homes.',
       phone: '+91 80 4123 7890',
       address: '14, 4th Block, Koramangala, Bengaluru 560034',
-      status: 'Fresh',
     },
     {
       id: 2,
@@ -23,7 +21,6 @@ const NGODirectory = () => {
         'Volunteer-led food rescue network distributing evening meals to construction worker families.',
       phone: '+91 98450 22194',
       address: '88, 12th Main, HAL 2nd Stage, Indiranagar',
-      status: 'Available Soon',
     },
     {
       id: 3,
@@ -34,7 +31,6 @@ const NGODirectory = () => {
         'Dedicated pickup vans collecting surplus food from caterers and restaurants across Mumbai.',
       phone: '+91 22 2640 5511',
       address: '22 Chapel Road, Bandra West, Mumbai 400050',
-      status: 'Hurry',
     },
     {
       id: 4,
@@ -45,7 +41,6 @@ const NGODirectory = () => {
         'Partnering with hostels and community halls to serve warm meals to hospital visitors.',
       phone: '+91 40 2355 8120',
       address: 'Road No. 36, Jubilee Hills, Hyderabad 500033',
-      status: 'Fresh',
     },
     {
       id: 5,
@@ -56,7 +51,6 @@ const NGODirectory = () => {
         'Evening food collection and warm meal distribution for night shelters across South Delhi.',
       phone: '+91 11 2981 4409',
       address: 'Block K-12, Lajpat Nagar II, New Delhi 110024',
-      status: 'Expired',
     },
   ];
 

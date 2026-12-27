@@ -19,21 +19,19 @@ function App() {
   return (
     <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Navbar />
-      <main className="flex-1">
-        <Routes>
-          <Route path="/" element={<Homepage />} />
-          <Route path="/join" element={<Join />} />
-          <Route path="/ngo-directory" element={<NGODirectory />} />
-          <Route path="/food-hero-directory" element={<FoodHeroDirectory />} />
-          <Route path="/food-hero-detail/:id" element={<FoodHeroDetail />} />
-          <Route path="/sign-up" element={<SignUp />} />
-          <Route path="/ngo-sign-in" element={<NGOSignIn />} />
-          <Route path="/ngo-sign-up" element={<NGOSignUp />} />
-          <Route path="/add-surplus-food" element={<AddSurplusFood />} />
-          <Route path="/settings" element={<Settings />} />
-          <Route path="/*" element={<Homepage />} />
-        </Routes>
-      </main>
+      <Routes>
+        <Route path="/" element={<Homepage />} />
+        <Route path="/join" element={<Join />} />
+        <Route path="/ngo-directory" element={<NGODirectory />} />
+        <Route path="/food-hero-directory" element={<FoodHeroDirectory />} />
+        <Route path="/food-hero-detail/:id" element={<FoodHeroDetail />} />
+        <Route path="/sign-up" element={<SignUp />} />
+        <Route path="/ngo-sign-in" element={<NGOSignIn />} />
+        <Route path="/ngo-sign-up" element={<NGOSignUp />} />
+        <Route path="/add-surplus-food" element={<AddSurplusFood />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="/*" element={<Homepage />} />
+      </Routes>
       <Footer />
     </Router>
   );

@@ -1,6 +1,4 @@
-import { Slot } from '@radix-ui/react-slot';
-
-const Button = ({ className, variant = 'primary', asChild = false, ...props }) => {
+const Button = ({ className, variant = 'primary', ...props }) => {
   const variantStyles = {
     primary: 'bg-light-primary text-light-on-primary hover:bg-primary/90',
     secondary: 'bg-light-secondary-strong text-light-on-secondary-strong hover:bg-secondary/90',
@@ -12,10 +10,9 @@ const Button = ({ className, variant = 'primary', asChild = false, ...props }) =
     ghost: 'bg-transparent text-light-on-surface hover:bg-light-surface-container-high',
   };
 
-  const Component = asChild ? Slot : 'button';
   const classes = `inline-flex items-center justify-center rounded-md py-3 px-6 font-label text-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 ${variantStyles[variant] || variantStyles.primary} ${className}`;
 
-  return <Component className={classes} {...props} />;
+  return <button className={classes} {...props} />;
 };
 
 Button.displayName = 'Button';

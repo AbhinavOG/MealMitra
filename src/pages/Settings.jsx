@@ -7,7 +7,6 @@ const Settings = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [theme, setTheme] = useState('light');
   const [notifications, setNotifications] = useState(true);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -113,12 +112,16 @@ const Settings = () => {
                 <div className="grid grid-cols-3 gap-2">
                   <button
                     type="button"
+                    disabled
+                    title="Theme switching is disabled in this demo"
                     className="rounded-md bg-light-primary text-light-on-primary px-4 py-2 text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                   >
                     Light
                   </button>
                   <button
                     type="button"
+                    disabled
+                    title="Theme switching is disabled in this demo"
                     className="rounded-md bg-light-secondary-strong text-light-on-secondary-strong px-4 py-2 text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary-strong"
                     style={{ background: '#A9545E', color: '#FFFFFF' }}
                   >
@@ -126,12 +129,17 @@ const Settings = () => {
                   </button>
                   <button
                     type="button"
+                    disabled
+                    title="Theme switching is disabled in this demo"
                     className="rounded-md bg-light-surface text-light-on-surface px-4 py-2 text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-surface"
                     style={{ background: '#FFFBF3', color: '#4A372E' }}
                   >
                     System
                   </button>
                 </div>
+                <p className="text-body-sm text-light-on-surface-variant mt-2">
+                  Demo only — the Warm Minimal theme is fixed.
+                </p>
               </div>
 
               <div>
@@ -217,7 +225,7 @@ const Settings = () => {
                   type="button"
                   className="w-full text-light-error hover:bg-light-error-container"
                   onClick={() => {
-                    // TODO: Implement logout
+                    // Demo only: return to homepage
                     navigate('/');
                   }}
                 >

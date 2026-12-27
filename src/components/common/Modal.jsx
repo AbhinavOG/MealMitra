@@ -1,21 +1,17 @@
-import { Slot } from '@radix-ui/react-slot';
-import * as React from 'react';
-
 const Modal = ({ className, children, isOpen = true, onRequestClose, ...props }) => {
   const handleClose = () => {
     if (onRequestClose) onRequestClose();
   };
 
-  const classes = `fixed inset-0 z-50 hidden items-center justify-center ${className}`;
-
   if (!isOpen) return null;
 
   return (
     <div
-      className={classes}
+      className={`fixed inset-0 z-50 flex items-center justify-center ${className}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
+      {...props}
     >
       <div
         className="bg-light-surface border border-light-outline-variant rounded-lg p-6 w-full max-w-sm transform transition-surface-enter sm:max-w-md"

@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Input from '@/components/common/Input';
 import Button from '@/components/common/Button';
-import StatusBadge from '@/components/common/StatusBadge';
 
 const AddSurplusFood = () => {
   const [title, setTitle] = useState('');

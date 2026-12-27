@@ -1,5 +1,3 @@
-import { Slot } from '@radix-ui/react-slot';
-
 const StatusBadge = ({ className, variant = 'success', children, ...props }) => {
   const variantStyles = {
     success: 'inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm',
