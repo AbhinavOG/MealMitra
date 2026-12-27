@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -26,7 +27,7 @@ const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         {/* Logo + Tagline */}
-        <a href="/" className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md p-1">
+        <Link to="/" className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md p-1">
           <svg
             width="40"
             height="40"
@@ -69,7 +70,7 @@ const Navbar = () => {
               Sharing meals, spreading smiles
             </span>
           </span>
-        </a>
+        </Link>
 
         {/* Location Selector (md: visible) */}
         <label
@@ -99,25 +100,25 @@ const Navbar = () => {
           aria-label="Primary navigation"
           className="hidden lg:flex items-center gap-2"
         >
-          <a
-            href="/"
+          <Link
+            to="/"
             aria-current="page"
             className="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]"
           >
             <span data-design-text-token="label-md">Home</span>
-          </a>
-          <a
-            href="/ngo-directory"
+          </Link>
+          <Link
+            to="/ngo-directory"
             className="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-md text-light-on-surface hover:bg-light-surface-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]"
           >
             <span data-design-text-token="label-md">NGOs</span>
-          </a>
-          <a
-            href="/food-hero-directory"
+          </Link>
+          <Link
+            to="/food-hero-directory"
             className="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-md text-light-on-surface hover:bg-light-surface-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,colors] duration-state-change active:scale-[0.98]"
           >
             <span data-design-text-token="label-md">Food Heroes</span>
-          </a>
+          </Link>
         </nav>
 
         {/* Global Utility Actions */}
@@ -234,31 +235,31 @@ const Navbar = () => {
         className="mm-dropdown-panel lg:hidden border-t border-light-outline-variant bg-light-surface px-4 py-4 flex flex-col gap-2"
         aria-label="Mobile navigation menu"
       >
-        <a
-          href="/"
+        <Link
+          to="/"
           aria-current="page"
           className="flex items-center gap-2 min-h-[48px] px-4 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg"
         >
           Home
-        </a>
-        <a
-          href="/ngo-directory"
+        </Link>
+        <Link
+          to="/ngo-directory"
           className="flex items-center gap-2 min-h-[48px] px-4 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg"
         >
           NGOs
-        </a>
-        <a
-          href="/food-hero-directory"
+        </Link>
+        <Link
+          to="/food-hero-directory"
           className="flex items-center gap-2 min-h-[48px] px-4 rounded-md text-light-on-surface hover:bg-light-surface-container font-label text-label-lg"
         >
           Food Heroes
-        </a>
-        <a
-          href="/join"
+        </Link>
+        <Link
+          to="/join"
           className="flex items-center justify-center gap-2 min-h-[52px] px-4 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg"
         >
           Login / Join
-        </a>
+        </Link>
       </div>
     </header>
   );

@@ -46,7 +46,7 @@ const Join = () => (
             people who need it most.
           </p>
           <Link
-            href="/ngo-sign-up"
+            to="/ngo-sign-up"
             className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
           >
             Get Started →
@@ -77,7 +77,7 @@ const Join = () => (
             help reduce food waste in your community.
           </p>
           <Link
-            href="/add-surplus-food"
+            to="/add-surplus-food"
             className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2 rounded-md bg-light-warning text-light-on-warning font-label text-label-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-warning"
           >
             Get Started →
@@ -108,7 +108,7 @@ const Join = () => (
             in need.
           </p>
           <Link
-            href="/ngo-directory"
+            to="/ngo-directory"
             className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2 rounded-md bg-light-info text-light-on-info font-label text-label-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-info"
           >
             Find NGOs →

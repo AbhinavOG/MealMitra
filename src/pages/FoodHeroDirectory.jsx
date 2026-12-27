@@ -213,7 +213,7 @@ const FoodHeroDirectory = () => (
               className="px-6 pb-6 pt-2"
             >
               <Link
-                href="/food-hero-detail"
+                to="/food-hero-detail/1"
                 className="w-full inline-flex items-center justify-center min-h-[52px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
               >
                 <span data-design-text-token="label-lg">View Details</span>
@@ -319,7 +319,7 @@ const FoodHeroDirectory = () => (
               className="px-6 pb-6 pt-2"
             >
               <Link
-                href="/food-hero-detail"
+                to="/food-hero-detail/2"
                 className="w-full inline-flex items-center justify-center min-h-[52px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
               >
                 <span data-design-text-token="label-lg">View Details</span>
@@ -425,7 +425,7 @@ const FoodHeroDirectory = () => (
               className="px-6 pb-6 pt-2"
             >
               <Link
-                href="/food-hero-detail"
+                to="/food-hero-detail/3"
                 className="w-full inline-flex items-center justify-center min-h-[52px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
               >
                 <span data-design-text-token="label-lg">View Details</span>

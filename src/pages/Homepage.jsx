@@ -36,7 +36,7 @@ const Homepage = () => (
             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
           >
             <Link
-              href="/ngo-directory"
+              to="/ngo-directory"
               data-component-id="button-primary"
               data-component-type="button"
               data-component-variant="primary"
@@ -51,7 +51,7 @@ const Homepage = () => (
               <span data-design-text-token="label-lg">Find an NGO</span>
             </Link>
             <Link
-              href="/add-surplus-food"
+              to="/add-surplus-food"
               data-component-id="button-food-hero"
               data-component-type="button"
               data-component-variant="secondary"
@@ -208,7 +208,7 @@ const Homepage = () => (
           </p>
         </div>
         <Link
-          href="/food-hero-directory"
+          to="/food-hero-directory"
           className="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-md bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
         >
           <span data-design-text-token="label-md">Browse all Food Heroes</span>
@@ -317,7 +317,7 @@ const Homepage = () => (
               className="px-6 pb-6 pt-2"
             >
               <Link
-                href="/food-hero-detail"
+                to="/food-hero-detail/1"
                 className="w-full inline-flex items-center justify-center min-h-[52px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
               >
                 <span data-design-text-token="label-lg">View Details</span>
@@ -419,7 +419,7 @@ const Homepage = () => (
               className="px-6 pb-6 pt-2"
             >
               <Link
-                href="/food-hero-detail"
+                to="/food-hero-detail/2"
                 className="w-full inline-flex items-center justify-center min-h-[52px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
               >
                 <span data-design-text-token="label-lg">View Details</span>
@@ -521,7 +521,7 @@ const Homepage = () => (
               className="px-6 pb-6 pt-2"
             >
               <Link
-                href="/food-hero-detail"
+                to="/food-hero-detail/3"
                 className="w-full inline-flex items-center justify-center min-h-[52px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
               >
                 <span data-design-text-token="label-lg">View Details</span>
@@ -684,13 +684,13 @@ const Homepage = () => (
           className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full lg:w-auto"
         >
           <Link
-            href="/join"
+            to="/join"
             className="inline-flex items-center justify-center gap-2 min-h-[56px] px-7 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
           >
             <span data-design-text-token="label-lg">Join as NGO</span>
           </Link>
           <Link
-            href="/add-surplus-food"
+            to="/add-surplus-food"
             className="inline-flex items-center justify-center gap-2 min-h-[56px] px-7 py-3 rounded-md bg-light-secondary-strong text-light-on-secondary-strong font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary-strong focus-visible:ring-offset-2 transition-colors duration-state-change"
           >
             <span data-design-text-token="label-lg">Join as Food Hero</span>

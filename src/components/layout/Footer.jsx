@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 const Footer = () => (
   <footer
     className="bg-light-surface-container border-t border-light-outline-variant py-8"
@@ -20,24 +22,24 @@ const Footer = () => (
       <div
         className="flex flex-wrap items-center gap-6"
       >
-        <a
-          href="/ngo-directory"
+        <Link
+          to="/ngo-directory"
           className="font-label text-label-md text-light-on-surface hover:underline"
         >
           NGO Directory
-        </a>
-        <a
-          href="/food-hero-directory"
+        </Link>
+        <Link
+          to="/food-hero-directory"
           className="font-label text-label-md text-light-on-surface hover:underline"
         >
           Food Heroes
-        </a>
-        <a
-          href="/join"
+        </Link>
+        <Link
+          to="/join"
           className="font-label text-label-md text-light-on-surface hover:underline"
         >
           Join MealMitra
-        </a>
+        </Link>
       </div>
     </div>
   </footer>
